@@ -19,6 +19,6 @@ Angka pada fixture `ready` dan `stale` adalah contoh respons. Gunakan bulan pada
 
 ---
 
-## Dampak rencana diskon
+## Harga dalam transaksi berdiskon
 
-Saat Slice 08 diterapkan, pemasukan dari transaksi operasional memakai harga akhir setelah diskon dan sebelum pengeluaran. Jendela bulan, field, status, dan tipe nilai tetap mengikuti v1. [Rancangan Slice 08](../../../docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md)
+Pemasukan dari transaksi operasional memakai harga akhir setelah diskon dan sebelum pengeluaran. Jendela bulan, field, status, dan tipe nilai tetap mengikuti v1. [Catatan Slice 08](../../../docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md)

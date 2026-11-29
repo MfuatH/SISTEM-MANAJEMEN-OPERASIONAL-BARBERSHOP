@@ -1,6 +1,6 @@
 # Catatan Pengerjaan Slice 12 — Forecasting Owner
 
-**Status** Backend Forecasting dan halaman acuan telah diuji. Tim frontend mengerjakan desain akhir pada branch `feat/integrasi-backend-frontend`.
+**Status** Backend dan tampilan Forecasting sudah terintegrasi di `main`. Tampilan menggunakan hasil dari branch `feature/ui-forecasting`.
 
 **Fondasi** Slice 12 memakai histori Slice 11 terbaru `877891b`. Kandidat backend untuk `main` memakai komit implementasi Forecasting, beserta halaman acuan. Dependensi yang diuji adalah PHP 8.5.12, Laravel 13.42.0, MySQL 8.4.3 LTS, Python 3.14.0, dan scikit-learn 1.9.0. [Dependensi Python](../../forecasting/requirements.txt)
 
@@ -20,7 +20,7 @@ Scheduler memeriksa setiap jam melalui `forecast:refresh --monthly` dan menerbit
 
 ## Handoff frontend
 
-Pemeriksaan `feature/ui-redesign` pada komit `356e19a` mencakup layout Owner, laporan, katalog, Kapster, dan beranda. Tema Modern Classic dan sidebar bisa dipakai sebagai acuan bersama. Gabungan backend dan desain tersedia di branch khusus. [Branch redesign](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feature/ui-redesign) · [Branch integrasi](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/integrasi-backend-frontend)
+Pemeriksaan `feature/ui-redesign` pada komit `356e19a` mencakup layout Owner, laporan, katalog, Kapster, dan beranda. Tema Modern Classic dan sidebar dipakai sebagai acuan bersama. Integrasi awal kemudian menerima pembaruan tampilan Forecasting dan diskon Slice 08 sebelum digabung ke `main`. [Snapshot integrasi awal](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/commit/1897af6d1ba8eedef89c6649a90dab4d8f68cd3e) · [Status integrasi](Status-Dev.md)
 
 Halaman `resources/views/owner/forecasting/index.blade.php` adalah acuan fungsional. Alurnya dimulai dari judul dan status, lalu proyeksi, waktu pembaruan, grafik Batang atau Garis dan rincian, serta hasil evaluasi. Tim frontend menentukan tipografi, kartu, dan grafik akhir dengan mempertahankan perilaku berikut.
 
@@ -33,6 +33,8 @@ Halaman `resources/views/owner/forecasting/index.blade.php` adalah acuan fungsio
 | Akses | Tautan sidebar muncul saat fitur aktif. Pertahankan autentikasi Owner pada halaman dan JSON serta pembacaan kontrak versi 1. |
 
 Gunakan enam fixture sebagai bahan pengembangan sebelum memakai data lokal. [Kontrak dan fixture](../../forecasting/contract/v1/README.md)
+
+Pada integrasi awal, backend berasal dari `main` pada `57742ad` dan tema berasal dari `feature/ui-redesign` pada `356e19a`. Benturan pada sidebar diselesaikan dengan mempertahankan layout redesign dan tautan Forecasting bersyarat. Regresi awal gabungan lulus **71 tes dan 976 assertion** pada MySQL 8.4.3. Setelah revisi grafik bulanan dari main, regresi gabungan lulus **71 tes dan 980 assertion**. Revisi histori Pemasukan dan pembaruan otomatis lulus **75 tes dan 1.020 assertion** pada branch integrasi.
 
 ---
 
@@ -70,6 +72,6 @@ Bukti sintetis menunjukkan alur model dan evaluasi berfungsi. Ketepatan di lapan
 
 ---
 
-## Dampak rencana Slice 08
+## Dampak Slice 08
 
-Usulan diskon memengaruhi agregat bulan dari transaksi operasional. Input model tetap tiga bulan lengkap WIB dan target tetap satu bulan pemasukan sebelum pengeluaran. Kontrak JSON dan hasil uji sebelumnya mengikuti skema yang sedang berjalan. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)
+Pada implementasi gabungan, diskon memengaruhi agregat bulan dari transaksi operasional. Input model tetap tiga bulan lengkap WIB dan target tetap satu bulan pemasukan sebelum pengeluaran. Kontrak JSON dan hasil uji sebelumnya mengikuti skema yang sedang berjalan. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)

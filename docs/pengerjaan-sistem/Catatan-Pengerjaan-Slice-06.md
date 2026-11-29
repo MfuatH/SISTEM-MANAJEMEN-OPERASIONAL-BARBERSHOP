@@ -64,6 +64,6 @@ Frontend dapat menyambungkan halaman Pemasukan menggunakan `GET /owner/pemasukan
 
 ---
 
-## Dampak rencana Slice 08
+## Dampak Slice 08
 
-Usulan diskon memakai harga akhir saat simpan untuk daftar, total pencarian, dan XLSX. Satu baris tetap mewakili satu item layanan atau penjualan produk. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)
+Pada implementasi gabungan, diskon memakai harga akhir saat simpan untuk daftar, total pencarian, dan XLSX. Satu baris tetap mewakili satu item layanan atau penjualan produk. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)

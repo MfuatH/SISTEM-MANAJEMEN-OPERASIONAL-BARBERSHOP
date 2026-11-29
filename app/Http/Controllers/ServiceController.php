@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SaveServiceRequest;
 use App\Models\Service;
+use App\Services\SaveCatalogItem;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -37,9 +38,9 @@ class ServiceController extends Controller
         return view('master.services.form', ['service' => new Service]);
     }
 
-    public function store(SaveServiceRequest $request): RedirectResponse
+    public function store(SaveServiceRequest $request, SaveCatalogItem $catalog): RedirectResponse
     {
-        Service::create($request->validated());
+        $catalog->save(new Service, $request->validated());
 
         return redirect()->route('owner.services.index')->with('status', 'Layanan berhasil ditambahkan.');
     }
@@ -49,9 +50,9 @@ class ServiceController extends Controller
         return view('master.services.form', ['service' => $service]);
     }
 
-    public function update(SaveServiceRequest $request, Service $service): RedirectResponse
+    public function update(SaveServiceRequest $request, Service $service, SaveCatalogItem $catalog): RedirectResponse
     {
-        $service->update($request->validated());
+        $catalog->save($service, $request->validated());
 
         return redirect()->route('owner.services.index')->with('status', 'Layanan berhasil diperbarui.');
     }

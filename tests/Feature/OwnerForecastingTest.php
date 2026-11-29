@@ -87,6 +87,7 @@ class OwnerForecastingTest extends TestCase
             ->assertSee('Histori dan prediksi pemasukan')->assertSee('name="forecast-chart-type" value="bar" checked', false)
             ->assertSee('name="forecast-chart-type" value="line"', false)->assertSee('data-projection', false)
             ->assertSee('js/owner-dashboard.js')
+            ->assertSee('class="owner-brand"', false)
             ->assertSeeInOrder(['data-month="2026-08"', 'data-month="2026-09"', 'data-month="2026-10"', 'data-month="2026-11"'], false);
         $url = preg_quote(route('owner.forecasting.index'), '/');
         $this->assertMatchesRegularExpression('/href="'.$url.'"\s+aria-current="page"/', $page->getContent());
