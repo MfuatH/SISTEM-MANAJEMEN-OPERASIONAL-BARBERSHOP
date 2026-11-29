@@ -3,7 +3,7 @@
 @section('title', 'Forecasting')
 
 @section('owner-content')
-    <header>
+    <header class="owner-page-header">
         <h1>Forecasting</h1>
         <p>Proyeksi pemasukan kotor layanan dan penjualan produk.</p>
     </header>
@@ -31,34 +31,37 @@
     @endphp
 
     @if ($forecast['status'] !== 'disabled')
-        <form method="post" action="{{ route('owner.forecasting.refresh') }}">
+        <form class="forecast-refresh" method="post" action="{{ route('owner.forecasting.refresh') }}">
             @csrf
-            <button type="submit">Perbarui prediksi</button>
+            <button type="submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                Perbarui prediksi
+            </button>
         </form>
     @endif
 
     @if (session('forecast_refresh'))
-        <p role="status">{{ session('forecast_refresh') }}</p>
+        <p class="owner-alert" role="status">{{ session('forecast_refresh') }}</p>
     @endif
 
     @if ($message !== null)
-        <p role="status">{{ $message }}</p>
+        <p class="owner-alert owner-alert-warn" role="status">{{ $message }}</p>
     @endif
     @foreach ($forecast['warnings'] as $warning)
-        <p>{{ $warning }}</p>
+        <p class="owner-alert owner-alert-warn">{{ $warning }}</p>
     @endforeach
 
     @if ($prediction !== null)
-        <p><strong>Prediksi {{ $monthLabel($prediction['month']) }}:</strong> {{ $money($prediction['amount']) }}</p>
+        <p class="owner-total"><strong>Prediksi {{ $monthLabel($prediction['month']) }}: <span class="owner-total-value">{{ $money($prediction['amount']) }}</span></strong></p>
     @endif
     @if ($forecast['generated_at'] !== null)
-        <p>
+        <p class="owner-meta">
             Diperbarui {{ \Carbon\CarbonImmutable::parse($forecast['generated_at'])->locale('id')->translatedFormat('d M Y, H:i') }} WIB
         </p>
     @endif
 
     @if ($points !== [])
-        <section class="dashboard-chart-section" aria-labelledby="forecast-series" @if ($hasHistory) data-dashboard-chart @endif>
+        <section class="dashboard-chart-section forecast-chart" aria-labelledby="forecast-series" @if ($hasHistory) data-dashboard-chart @endif>
             <h2 id="forecast-series">Pemasukan bulanan</h2>
 
             @if ($hasHistory)
@@ -82,8 +85,8 @@
                                 @php($kind = isset($point['complete']) ? 'Historis' : 'Prediksi')
                                 <tr>
                                     <th scope="row">{{ $monthLabel($point['month']) }}</th>
-                                    <td>{{ $kind }}</td>
-                                    <td class="number">{{ $money($point['amount']) }}</td>
+                                    <td><span class="badge {{ $kind === 'Historis' ? 'badge-income' : 'badge-expense' }}">{{ $kind }}</span></td>
+                                    <td class="number amount">{{ $money($point['amount']) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -94,24 +97,30 @@
     @endif
 
     @if ($evaluation !== null)
-        <section aria-labelledby="forecast-evaluation">
+        <section class="forecast-evaluation" aria-labelledby="forecast-evaluation">
             <h2 id="forecast-evaluation">Evaluasi prediksi</h2>
             @if (($evaluation['test_months'] ?? 0) > 0)
-                <dl>
-                    <dt>Bulan uji</dt>
-                    <dd>{{ $monthLabel($evaluation['test_month']) }} ({{ $evaluation['test_months'] }} bulan uji)</dd>
-                    <dt>MAE model</dt>
-                    <dd>{{ $money($evaluation['mae_idr']) }}</dd>
-                    <dt>Galat pembanding bulan terakhir</dt>
-                    <dd>{{ $money($evaluation['baseline_mae_idr']) }}</dd>
+                <dl class="dashboard-totals">
+                    <div>
+                        <dt>Bulan uji</dt>
+                        <dd>{{ $monthLabel($evaluation['test_month']) }} ({{ $evaluation['test_months'] }} bulan uji)</dd>
+                    </div>
+                    <div class="stat-income">
+                        <dt>MAE model</dt>
+                        <dd>{{ $money($evaluation['mae_idr']) }}</dd>
+                    </div>
+                    <div class="stat-expenses">
+                        <dt>Galat pembanding bulan terakhir</dt>
+                        <dd>{{ $money($evaluation['baseline_mae_idr']) }}</dd>
+                    </div>
                 </dl>
                 @if ($evaluation['data_kind'] === 'synthetic')
-                    <p>Evaluasi menggunakan data sintetis. Akurasi lapangan belum terverifikasi.</p>
+                    <p class="owner-alert owner-alert-warn">Evaluasi menggunakan data sintetis. Akurasi lapangan belum terverifikasi.</p>
                 @elseif ($evaluation['data_kind'] === 'mixed')
-                    <p>Evaluasi menggunakan gabungan data aktual dan sintetis.</p>
+                    <p class="owner-alert owner-alert-warn">Evaluasi menggunakan gabungan data aktual dan sintetis.</p>
                 @endif
             @else
-                <p>Evaluasi memerlukan satu bulan pembanding dari histori lengkap.</p>
+                <p class="owner-meta">Evaluasi memerlukan satu bulan pembanding dari histori lengkap.</p>
             @endif
         </section>
     @endif
