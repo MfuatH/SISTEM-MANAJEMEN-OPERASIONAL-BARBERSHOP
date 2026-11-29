@@ -72,6 +72,6 @@ Bukti sintetis menunjukkan alur model dan evaluasi berfungsi. Ketepatan di lapan
 
 ---
 
-## Dampak rencana Slice 08
+## Dampak Slice 08 pada branch dev
 
-Usulan diskon memengaruhi agregat bulan dari transaksi operasional. Input model tetap tiga bulan lengkap WIB dan target tetap satu bulan pemasukan sebelum pengeluaran. Kontrak JSON dan hasil uji sebelumnya mengikuti skema yang sedang berjalan. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)
+Pada branch dev, diskon memengaruhi agregat bulan dari transaksi operasional. Input model tetap tiga bulan lengkap WIB dan target tetap satu bulan pemasukan sebelum pengeluaran. Kontrak JSON dan hasil uji sebelumnya mengikuti skema yang sedang berjalan. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)

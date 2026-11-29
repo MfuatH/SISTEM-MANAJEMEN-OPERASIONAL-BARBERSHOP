@@ -63,10 +63,10 @@ Uji juga mencakup batas awal bulan WIB, akses khusus Owner, dan penyimpanan desk
 
 ## Kelanjutan
 
-Pekerjaan koreksi transaksi yang semula bernomor 08 dilewati. Nomor tersebut kini digunakan untuk usulan diskon katalog dari hasil wawancara Owner. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md) Slice 10 memakai sumber yang sama dengan Rekap untuk kartu total dan grafik harian Owner. [Catatan Slice 10](Catatan-Pengerjaan-Slice-10.md)
+Pekerjaan koreksi transaksi yang semula bernomor 08 dilewati. Nomor tersebut kini dipakai untuk implementasi diskon katalog dari hasil wawancara Owner pada branch dev. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md) Slice 10 memakai sumber yang sama dengan Rekap untuk kartu total dan grafik harian Owner. [Catatan Slice 10](Catatan-Pengerjaan-Slice-10.md)
 
 ---
 
-## Dampak rencana Slice 08
+## Dampak Slice 08 pada branch dev
 
-Untuk usulan diskon, nilai pemasukan kotor pada rincian dan ringkasan memakai penerimaan setelah diskon. Hasil bersih tetap dikurangi pengeluaran tercatat. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)
+Pada branch dev, nilai pemasukan kotor pada rincian dan ringkasan memakai penerimaan setelah diskon. Hasil bersih tetap dikurangi pengeluaran tercatat. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)

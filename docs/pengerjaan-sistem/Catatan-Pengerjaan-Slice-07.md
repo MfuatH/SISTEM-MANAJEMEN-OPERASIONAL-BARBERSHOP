@@ -65,4 +65,4 @@ Menu **Pengeluaran** pada sidebar bersama membuka daftar di atas. Di `main`, Hom
 
 ## Kelanjutan
 
-Pekerjaan koreksi transaksi yang semula bernomor 08 dilewati. Nomor tersebut kini digunakan untuk usulan diskon katalog dari hasil wawancara Owner. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md) Slice 09 memakai data pemasukan dan pengeluaran untuk Rekap lintas periode dan perhitungan hasil bersih tercatat. [Catatan Slice 09](Catatan-Pengerjaan-Slice-09.md) [Urutan pengerjaan](Desain-Database-MySQL-Barbershop.md#10-urutan-pengerjaan-per-slice)
+Pekerjaan koreksi transaksi yang semula bernomor 08 dilewati. Nomor tersebut kini dipakai untuk implementasi diskon katalog dari hasil wawancara Owner pada branch dev. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md) Slice 09 memakai data pemasukan dan pengeluaran untuk Rekap lintas periode dan perhitungan hasil bersih tercatat. [Catatan Slice 09](Catatan-Pengerjaan-Slice-09.md) [Urutan pengerjaan](Desain-Database-MySQL-Barbershop.md#10-urutan-pengerjaan-per-slice)

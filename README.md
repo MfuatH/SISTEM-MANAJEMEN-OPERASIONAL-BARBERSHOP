@@ -13,7 +13,7 @@ Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop 
 
 **Home**, **Pemasukan**, dan **Pengeluaran** mengikuti bulan berjalan WIB. **Rekap** menyimpan riwayat lintas bulan, mendukung filter bulan dan jenis, serta menampilkan hasil bersih dari pemasukan dikurangi pengeluaran.
 
-**Rencana Slice 08.** Owner akan dapat menambah atau menghapus diskon persen per layanan atau produk. Pilihan Kapster akan menampilkan harga setelah diskon secara otomatis. Fitur masih dalam tahap desain. [Catatan Slice 08](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md)
+**Slice 08 di branch dev.** Owner dapat menambah, mengubah, atau menghapus diskon per layanan dan produk. Form Kapster otomatis menampilkan harga setelah diskon. [Catatan Slice 08](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md)
 
 **Forecasting** aktif secara bawaan. Owner bisa melihat tiga bulan histori dan satu bulan prediksi pemasukan kotor dalam grafik batang atau garis, serta memperbarui prediksi secara manual. [Rincian kebutuhan dan keputusan](docs/pengerjaan-sistem/Desain-Database-MySQL-Barbershop.md#2-perubahan-kebutuhan-dan-keputusan-terbuka)
 
@@ -31,7 +31,7 @@ Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop 
 | 05 | Pencatatan layanan dan produk | Selesai |
 | 06 | Pemasukan Owner | Selesai |
 | 07 | Pengeluaran Owner | Selesai |
-| 08 | Diskon katalog layanan dan produk | Analisis dan desain selesai. Implementasi menunggu peninjauan. [Catatan Slice 08](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md) |
+| 08 | Diskon katalog layanan dan produk | Implementasi dan pengujian selesai di branch dev. Siap ditinjau. [Catatan Slice 08](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md) |
 | 09 | Rekap keuangan dan Excel | Selesai |
 | 10 | Dashboard Owner | Selesai |
 | 11 | Histori dan data demo Forecasting | Selesai |
@@ -41,7 +41,7 @@ Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop 
 
 ## Status backend dan kesiapan frontend
 
-`main` memuat fitur backend yang telah diuji hingga Slice 12 dan halaman acuan Forecasting. Diskon Slice 08 tersedia sebagai dokumentasi desain. Gunakan `feat/integrasi-backend-frontend` untuk uji manual dengan tampilan Modern Classic. Desain akhir Forecasting menjadi bagian pekerjaan frontend. [Branch integrasi](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/integrasi-backend-frontend) · [Kesiapan tiap halaman](docs/pengerjaan-sistem/Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
+`main` memuat backend hingga Slice 12 serta desain diskon. Di branch dev `feat/implementasi-backend-frontend-update-diskon`, diskon berjalan bersama tampilan terbaru dari `feature/ui-forecasting`. [Status dev](docs/pengerjaan-sistem/Status-Dev.md) · [Branch implementasi](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/implementasi-backend-frontend-update-diskon) Gunakan `feat/integrasi-backend-frontend` untuk uji manual dengan tampilan Modern Classic. Desain akhir Forecasting menjadi bagian pekerjaan frontend. [Branch integrasi](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/integrasi-backend-frontend) · [Kesiapan tiap halaman](docs/pengerjaan-sistem/Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
 
 ---
 
@@ -133,7 +133,9 @@ Folder berikut dipakai di `main` dan branch integrasi.
 
 Buka [beranda Kapster](http://127.0.0.1:8000/) atau [login Owner](http://127.0.0.1:8000/owner/login). Gunakan `--no-reload` di Windows agar proses Python Forecasting berfungsi. Mulai ulang server setelah mengubah `.env`.
 
-Jika mengembangkan aset lewat Vite, gunakan Node.js 24. Jalankan `npm install`, lalu `npm run dev` di terminal kedua.
+Jika mengembangkan aset lewat Vite, gunakan Node.js 24. Jalankan `npm ci`, lalu `npm run dev` di terminal kedua.
+
+Untuk uji diskon, gunakan branch dev dan terapkan migrasi `000012` dengan `php artisan migrate` pada database pengembangan. Langkah uji Owner dan Kapster ada di [Status Dev](docs/pengerjaan-sistem/Status-Dev.md#cara-uji-lokal).
 
 ### Menjalankan pengujian lokal
 

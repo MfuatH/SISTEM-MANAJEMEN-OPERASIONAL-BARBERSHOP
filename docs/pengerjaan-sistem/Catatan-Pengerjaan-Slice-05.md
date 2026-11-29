@@ -114,6 +114,6 @@ Slice 06 sudah memakai rincian layanan dan penjualan produk untuk halaman Pemasu
 
 ---
 
-## Dampak rencana Slice 08
+## Dampak Slice 08 pada branch dev
 
-Usulan diskon menghitung harga akhir dari katalog saat simpan, menyimpan snapshot per item, dan memakai mekanisme transaksi serta kirim ulang yang sudah ada. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)
+Pada branch dev, diskon menghitung harga akhir dari katalog saat simpan, menyimpan snapshot per item, dan memakai mekanisme transaksi serta kirim ulang yang sudah ada. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)
