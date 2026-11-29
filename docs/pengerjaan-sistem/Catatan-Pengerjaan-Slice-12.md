@@ -67,3 +67,9 @@ Jalankan `php artisan schedule:work` di terminal kedua jika server dijalankan te
 | Jadwal dan format | `schedule:list` mencantumkan refresh per jam, Pint dan `git diff --check` lulus. |
 
 Bukti sintetis menunjukkan alur model dan evaluasi berfungsi. Ketepatan di lapangan dan ambang MAE bisnis masih perlu ditetapkan dari data aktual dan beberapa periode uji. [Rencana backend](Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap) · [Desain penyimpanan hasil](Desain-Database-MySQL-Barbershop.md#penyimpanan-hasil-slice-12)
+
+---
+
+## Dampak rencana Slice 08
+
+Usulan diskon memengaruhi agregat bulan dari transaksi operasional. Input model tetap tiga bulan lengkap WIB dan target tetap satu bulan pemasukan sebelum pengeluaran. Kontrak JSON dan hasil uji sebelumnya mengikuti skema yang sedang berjalan. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)

@@ -4,7 +4,7 @@
 
 Acuan kebutuhan fungsional adalah *Deskripsi Sistem (Terurut)* dari `deskripsi-sistem (2).md`, bagian 1–7, beserta konfirmasi kebutuhan lanjutan yang dicatat pada bagian 2. Sistem melayani satu lokasi. Kapster memulai sesi dengan nama dari beranda. Owner masuk menggunakan username dan kata sandi. Stack yang disepakati adalah Laravel 13.x, PHP 8.5.x, dan MySQL 8.4 LTS dengan Laragon. Perubahan terhadap lingkup dan kriteria penerimaan awal dicatat pada bagian 9. [Catatan fondasi Slice 00](Catatan-Pengerjaan-Slice-00.md) · [Acuan tugas kuliah](../tugas-kuliah/README.md)
 
-Bagian 1–10 mencatat desain dasar dan rencana tiap slice. Deskripsi pencatatan satu layanan pada bagian 3 dan 4 mencatat skema awal Slice 05. Bagian 11 mencatat revisi transaksi dan produk yang sudah diterapkan. Tabel pengeluaran mengikuti implementasi Slice 07.
+Bagian 1–10 mencatat desain dasar dan rencana tiap slice. Deskripsi pencatatan satu layanan pada bagian 3 dan 4 mencatat skema awal Slice 05. Bagian 11 mencatat revisi transaksi dan produk yang sudah diterapkan. Tabel pengeluaran mengikuti implementasi Slice 07. Bagian 12 mengusulkan tambahan diskon Slice 08 terhadap skema yang sudah berjalan.
 
 ---
 
@@ -49,6 +49,7 @@ Satu Owner dapat mencatat nol hingga banyak pengeluaran. Satu record `sessions` 
 | Akun dan akses | Kasir dan Owner memakai akun Laravel. | Owner memakai username dan kata sandi. Kapster memulai sesi dari beranda dengan nama. |
 | Pencatatan dan pemasukan | Checkout POS menghasilkan struk dan satu pemasukan per transaksi sah. | Satu transaksi Kapster dapat memuat beberapa layanan dan penjualan produk. Pemasukan membaca satu baris per item. Pembuatan struk dihapus dari Slice 05 dan 06. |
 | Data layanan, kapster, pelanggan | Tiga master terpusat, transaksi menunjuk pelanggan dan kapster. | Nama Kapster berasal dari sesi. Nama pelanggan adalah keterangan teks opsional per pencatatan. Layanan berasal dari katalog dan harganya tampil otomatis. |
+| Harga dan diskon | Kapster memakai harga katalog. | K12 menambahkan rencana diskon persen per layanan dan produk berdasarkan wawancara Owner. |
 | Pengeluaran | Kasir mencatat tanggal, deskripsi, dan nominal. | Owner memasukkan tanggal, deskripsi, dan jumlah. Sistem menerbitkan ID pengeluaran. Riwayat mendukung pencarian dan ekspor Excel. |
 | Laporan | Dashboard harian, mingguan, dan bulanan dengan rekap periode. | Home, Pemasukan, dan Pengeluaran menampilkan bulan berjalan. Home menampilkan total pemasukan, pengeluaran, dan hasil bersih serta grafik harian. Rekap menyajikan histori seluruh periode dan mendukung filter serta ekspor. |
 | Peramalan | Satu Regresi Linier Python dengan proyeksi bulanan. | Tiga bulan historis lengkap WIB untuk memprediksi satu bulan berikutnya. Slice 11 menyediakan histori sintetis dan kontrak. Slice 12 mencakup model dan halaman. |
@@ -62,12 +63,13 @@ Satu Owner dapat mencatat nol hingga banyak pengeluaran. Satu record `sessions` 
 | K3 | **Implementasi awal.** Slice 05 yang sudah di-merge menyimpan satu layanan per pencatatan. **Kebutuhan revisi.** Form Layanan dapat mencatat beberapa layanan dalam satu transaksi. Owner melihat satu baris per item. Harga muncul otomatis saat layanan dipilih. | Slice 02 menyediakan katalog layanan aktif yang dikelola Owner. Usulan revisi menambahkan transaksi induk dan mempertahankan snapshot layanan serta harga per item. Daftar layanan resmi masih terbuka. |
 | K4 | **Dikonfirmasi.** Sistem membuat ID pengeluaran. | Implementasi Slice 07 menggunakan `expenses.id` yang dibuat oleh database dengan format tampilan dan ekspor `EXP-{id}`. |
 | K5 | **Dikonfirmasi.** Home, Pemasukan, dan Pengeluaran memakai bulan berjalan. Rekap mencakup seluruh histori. | Pada pergantian bulan, halaman bulanan memakai rentang baru. Rekap tetap dapat membaca bulan sebelumnya dan menyediakan filter bulan atau jenis. |
-| K6 | **Dikonfirmasi.** Pencatatan memakai layanan dan nominal, dengan aksi Kapster sebatas menambah. **Tafsiran draf.** Koreksi dan pembatalan yang diaktifkan berada di area Owner. | Slice 05 memakai waktu server dalam UTC. Kebutuhan mencatat pemasukan mundur masih terbuka. Slice 08 dilewati karena alur saat ini sudah sesuai kebutuhan. Metode pembayaran dikeluarkan dari skema. |
+| K6 | **Dikonfirmasi.** Pencatatan memakai layanan dan nominal, dengan aksi Kapster sebatas menambah. **Tafsiran draf.** Koreksi dan pembatalan yang diaktifkan berada di area Owner. | Slice 05 memakai waktu server dalam UTC. Kebutuhan mencatat pemasukan mundur masih terbuka. Rencana koreksi dan audit transaksi dilewati. Nomor Slice 08 digunakan untuk diskon pada K12. Metode pembayaran dikeluarkan dari skema. |
 | K7 | **Dikonfirmasi.** Owner dan Admin adalah dua sebutan untuk akun yang sama. | Satu jenis akun Owner. Slice 01 menambahkan username dan menghapus atribut email akun. |
 | K8 | **Dikonfirmasi.** Data awal sintetis, 14–15 transaksi per hari operasional, tiga bulan historis, dan satu bulan prediksi. | Slice 11 menerapkan target pemasukan kotor dan bulan target pertama setelah tiga bulan lengkap WIB. Asumsi dataset mencakup Juli–Oktober 2026 dan nama pelanggan sebagian kosong. Pemetaan file aktual dan ambang MAE masih terbuka. |
 | K9 | **Dikonfirmasi.** Dashboard Kapster memiliki tombol **Layanan** dan **Produk**. Form Layanan memuat minimal satu layanan dan bagian penjualan produk opsional. Form Produk mencatat penjualan saja. Owner mengisi katalog. | Pemasukan menjumlahkan layanan dan produk terjual. Kolom pemakaian produk dipertahankan untuk membaca catatan lama. Kebutuhan pencatatan stok masih terbuka. |
 | K10 | **Dikonfirmasi.** Rekap komisi bulanan Kapster berada di luar lingkup aplikasi. | Foto rekap komisi menjadi acuan proses manual. Rancangan pemasukan hanya memakai nilai layanan dan penjualan produk. |
 | K11 | **Dikonfirmasi 18 November 2026.** Rekap menampilkan hasil bersih dari pemasukan dan pengeluaran tercatat. | Slice 09 menghitung total pemasukan dikurangi total pengeluaran pada periode WIB yang sama. Tampilkan hasilnya pada Rekap dan XLSX. |
+| K12 | **Kebutuhan dari Owner, dicatat 29 November 2026.** Owner menambah, mengubah, dan menghapus diskon persen per layanan atau produk. Form Kapster menerapkan diskon secara otomatis. | **Usulan Slice 08.** Simpan persen aktif di katalog dan snapshot harga awal, persen, serta harga akhir pada item transaksi. Rentang persen dan pembulatan menunggu peninjauan desain. [Usulan skema](#12-usulan-slice-08--diskon-katalog) |
 
 ---
 
@@ -142,7 +144,7 @@ Tabel berikut digunakan oleh infrastruktur Laravel. `sessions.user_id` dan `pass
 - **Pengeluaran.** Owner mengisi tanggal, deskripsi, dan jumlah. Tanggal awal mengikuti WIB dan Owner dapat memilih tanggal lain yang valid. Server memvalidasi isian, mengambil pencatat dari sesi login, menyimpan waktu simpan UTC, dan menampilkan referensi `EXP-{id}`. Pengiriman dengan UUID, pencatat, dan payload yang sama memakai catatan yang sudah tersimpan, sedangkan isi berbeda untuk UUID yang sudah dipakai ditolak. [Catatan Slice 07](Catatan-Pengerjaan-Slice-07.md)
 - **Kirim ulang.** Server menerbitkan UUID baru dan tanda tangan HMAC untuk satu form. Saat menyimpan atau mengulang, server memverifikasi tanda tangan terhadap sesi aktif. Payload dinormalisasi untuk membentuk hash, termasuk nama Kapster, nama pelanggan opsional, layanan, dan harga yang dikonfirmasi. Kunci dan hash yang sama merujuk ke pemasukan yang sudah tersimpan. Jika isi berubah untuk kunci yang sudah dipakai, server meminta form baru. Jika pengiriman serentak menghasilkan konflik UQ, server membaca catatan yang menang dan mencocokkan sidik sesi serta hash payload. Ketentuan tersebut berlaku pada alur Kapster. Pengeluaran memakai aturan UUID per Owner pada alur di atas.
 - **Data lama.** Semua FK domain memakai `ON DELETE RESTRICT` dan `ON UPDATE RESTRICT`. Owner dapat menghapus layanan atau produk yang belum memiliki rujukan transaksi. Item yang sudah tercatat dapat diarsipkan dan diaktifkan kembali. Produk dilindungi oleh FK penjualan `income_product_sales.product_id` dan pemakaian lama `income_entries.used_product_id`. Snapshot dipertahankan untuk Rekap lintas periode.
-- **Koreksi.** Tindakan koreksi dan pembatalan yang disetujui melewati pemeriksaan izin Owner. Usulan Slice 08 mencatat pelaku, waktu, alasan, serta tautan antara catatan asli dan pengganti. Saat koreksi, simpan audit dan pengganti secara atomik. Isi dan status histori mengikuti hasil keputusan K6.
+- **Diskon katalog, usulan K12.** Owner mengatur persen pada item katalog. Server menghitung harga akhir saat simpan dan menyalin rincian harga ke item transaksi. Perubahan katalog berlaku untuk pencatatan berikutnya. [Aturan usulan](#12-usulan-slice-08--diskon-katalog)
 - **Constraint.** Terapkan `CHECK` untuk harga dan jumlah positif. Validasi nama Kapster pada awal sesi serta panjang nama pelanggan jika diisi. Validasi keterisian deskripsi, format tanggal, rentang nominal, dan status aktif di Laravel. [MySQL CHECK](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
 
 | Tabel | Indeks utama selain PK | Pemakaian |
@@ -171,7 +173,7 @@ Di implementasi, Laravel menerapkan satu pembentuk rentang dan sumber kueri lapo
 
 **Hasil bersih tercatat pada Rekap.** Wajib hitung total pemasukan dikurangi total pengeluaran pada periode WIB yang sama. Pemasukan menjumlahkan nominal tiap layanan dan penjualan produk. Pengeluaran menjumlahkan `expenses.amount` berdasarkan `incurred_on`. Tampilkan kedua total dan hasil bersih di halaman serta XLSX. Gunakan Rp0 untuk jenis tanpa catatan dan pertahankan tanda negatif saat pengeluaran lebih besar. Ringkasan memakai bulan pilihan atau seluruh periode jika bulan kosong. Pencarian dan filter jenis berlaku pada rincian dan total nominal rincian. Saat **Semua jenis** dipilih, rincian juga memuat total pendapatan kotor dari pemasukan yang cocok dan total pendapatan bersih dari pemasukan dikurangi pengeluaran yang cocok. Ringkasan tetap memakai pemasukan dan pengeluaran dalam periode yang sama. XLSX menempatkan rincian dan ringkasan periode pada lembar masing-masing. [Catatan Slice 09](Catatan-Pengerjaan-Slice-09.md)
 
-Rekap menampilkan tanggal pemasukan dalam WIB dan tanggal pengeluaran sesuai `incurred_on`. Baris `OUT` memakai `EXP-{id}` sebagai referensi. Slice 08 dilewati. Daftar, agregat, dan ekspor memakai transaksi yang tercatat.
+Rekap menampilkan tanggal pemasukan dalam WIB dan tanggal pengeluaran sesuai `incurred_on`. Baris `OUT` memakai `EXP-{id}` sebagai referensi. Daftar, agregat, dan ekspor memakai transaksi yang tercatat. Dalam usulan Slice 08, sumber pemasukan memakai harga setelah diskon dan sebelum pengeluaran dari kolom nominal yang sama.
 
 ---
 
@@ -243,10 +245,9 @@ Pemeriksaan repo menemukan tiga migrasi bawaan `0001_01_01_000000_create_users_t
 | 3 | 05 | Migrasi `0001_01_01_000005_create_income_entries_table.php` membuat `income_entries` dengan satu FK wajib `service_id` dan `customer_name` opsional. | Bergantung pada `services`. Harga dan nama Kapster disalin saat simpan. `recorded_at` memakai waktu server UTC sesuai implementasi awal K6. |
 | 4 | 05 revisi | Migrasi `000006`–`000008` membuat katalog produk, induk transaksi, dan rincian penjualan produk. | Jalankan sesudah `000005`. [Rincian migrasi revisi](#penyimpanan-migrasi-dan-pengujian) |
 | 5 | 07 | Migrasi `0001_01_01_000009_create_expenses_table.php` membuat `expenses`. | Bergantung pada `users`. Sistem mengisi PK dan memakainya untuk referensi `EXP-{id}`. Rollback dibatasi pada tabel kosong. |
-| – | 08 | Dilewati. | Alur operasional saat ini sudah sesuai kebutuhan. |
 | 6 | 11 | Migrasi `0001_01_01_000010_create_forecasting_history_tables.php` membuat `historical_imports`, `historical_monthly_revenues`, lalu `forecast_month_sources`. | Uji pada MySQL 8.4. Rollback melepas tabel sesuai urutan FK pada skema yang belum berisi histori atau pilihan sumber. |
 
-Slice 06, 09, dan 10 membaca sumber operasional yang sama. Migrasi `0001_01_01_000011_add_demo_import_to_income_transactions.php` pada Slice 12 menambahkan FK batch demo setelah migrasi tabel histori. Slice 12 menyimpan hasil prediksi sebagai snapshot privat. Gunakan migrasi baru setiap kali mengubah fondasi yang sudah diterapkan. Uji penerapan dan rollback pada MySQL 8.4 di skema uji terpisah. Dalam rollback skema fitur, lepaskan tabel anak sebelum induknya. [Migrasi Laravel](https://laravel.com/docs/13.x/migrations)
+Slice 06, 09, dan 10 membaca sumber operasional yang sama. Migrasi `0001_01_01_000011_add_demo_import_to_income_transactions.php` pada Slice 12 menambahkan FK batch demo setelah migrasi tabel histori. Slice 12 menyimpan hasil prediksi sebagai snapshot privat. Usulan migrasi diskon Slice 08 menyusul setelah `000011` karena skema proyek sudah mencakup Slice 12. [Urutan perubahan diskon](#12-usulan-slice-08--diskon-katalog) Gunakan migrasi baru setiap kali mengubah fondasi yang sudah diterapkan. Uji penerapan dan rollback pada MySQL 8.4 di skema uji terpisah. Dalam rollback skema fitur, lepaskan tabel anak sebelum induknya. [Migrasi Laravel](https://laravel.com/docs/13.x/migrations)
 
 ---
 
@@ -287,12 +288,12 @@ Contoh mengikuti keputusan satu layanan per simpan dan memakai harga katalog. `L
 
 | Kriteria awal | Bukti pada kebutuhan terbaru dan keputusan yang masih diperlukan |
 | --- | --- |
-| KP-01 · Master operasional | Uji tambah, ubah, arsip, aktifkan kembali, dan hapus untuk kedua katalog sesuai kewenangan. Selaraskan kriteria awal QMP dengan nama Kapster dari sesi dan nama pelanggan opsional pada catatan (K1–K3). |
-| KP-02 · Pencatatan dan pembukuan | Peragakan simpan Kapster dan input pengeluaran Owner. Bandingkan Pemasukan, Pengeluaran, Rekap, serta XLSX dengan data pembanding. Cocokkan ketiga nilai ringkasan Rekap, termasuk hasil bersih tercatat. Target selisih terhadap pembanding Rp0. |
-| KP-03 · Dashboard | Cocokkan total bulanan dan grafik harian. Kriteria dashboard mingguan pada rancangan awal perlu diselaraskan dengan tampilan terbaru. |
-| KP-04 · Autentikasi dan akses | Uji login Owner, akses langsung ke rute terbatas, akun nonaktif, dan cakupan baca dua sesi Kapster bernama sama. Uji izin pembatalan dan koreksi jika tindakan tersebut diterapkan. |
-| KP-05 · Keamanan | Uji sesi Laravel, hash kata sandi, validasi, CSRF, dan HTTPS. Jika Forecasting dipakai, uji pemanggilan Python secara internal. |
-| KP-06 · Peramalan | Bila disetujui, uji empat aktual dan dua prediksi sesuai sumbu waktu yang disepakati. Catat pemutakhiran bulanan dan status evaluasi galat. Jika fitur tidak disetujui, selaraskan KP-06 dengan Sponsor/Owner karena Charter dan QMP awal memasukkannya dalam lingkup. |
+| KP-01 · Master operasional | Uji tambah, ubah, arsip, aktifkan kembali, dan hapus untuk kedua katalog sesuai kewenangan. Selaraskan kriteria awal QMP dengan nama Kapster dari sesi dan nama pelanggan opsional pada catatan (K1–K3). Tambahkan skenario tambah, ubah, dan hapus diskon katalog untuk rencana Slice 08. |
+| KP-02 · Pencatatan dan pembukuan | Peragakan simpan Kapster dan input pengeluaran Owner. Bandingkan Pemasukan, Pengeluaran, Rekap, serta XLSX dengan data pembanding. Cocokkan ketiga nilai ringkasan Rekap, termasuk hasil bersih tercatat. Target selisih terhadap pembanding Rp0. Pada Slice 08, uji harga akhir katalog, transaksi gabungan, dan riwayat saat diskon dihapus. |
+| KP-03 · Dashboard | Cocokkan total bulanan dan grafik harian. Kriteria dashboard mingguan pada rancangan awal perlu diselaraskan dengan tampilan terbaru. Pada Slice 08, cocokkan grafik dan total dengan nominal pemasukan setelah diskon. |
+| KP-04 · Autentikasi dan akses | Uji login Owner, akses langsung ke rute terbatas, akun nonaktif, dan cakupan baca dua sesi Kapster bernama sama. Pada Slice 08, uji akses pengelolaan diskon khusus Owner aktif. |
+| KP-05 · Keamanan | Uji sesi Laravel, hash kata sandi, validasi, CSRF, dan HTTPS. Uji pemanggilan Python secara internal. Pada Slice 08, uji bahwa perubahan `quoted_price` dan diskon lewat form Kapster tidak dapat memalsukan nominal. |
+| KP-06 · Peramalan | Verifikasi tiga bulan histori lengkap WIB untuk satu prediksi, pemutakhiran bulanan, dan status evaluasi galat. Pada Slice 08, cocokkan input Forecasting dari transaksi dengan Rekap setelah diskon. Selaraskan bukti dengan kriteria awal bersama tim proyek. |
 | KP-07 · Penyerahan | Catat versi migrasi, bukti uji aktual, hasil UAT Kapster dan Owner, serta keputusan penerimaan. |
 
 ---
@@ -309,7 +310,7 @@ Contoh mengikuti keputusan satu layanan per simpan dan memakai harga katalog. `L
 | 05 · Pencatatan Kapster | Pencatatan awal satu layanan dikembangkan menjadi transaksi multi-layanan. Form Layanan memuat penjualan produk opsional, dan form Produk khusus penjualan. Owner mengelola katalog serta status layanan. | Sudah di-merge. Uji kedua form, pemulihan arsip, perlindungan riwayat, kirim ulang, dan rekonsiliasi. [Catatan Slice 05](Catatan-Pengerjaan-Slice-05.md#revisi-kebutuhan-setelah-merge) |
 | 06 · Pemasukan Owner | Membaca rincian layanan dan penjualan produk pada bulan berjalan WIB. Menyediakan pencarian dan XLSX. | Sudah di-merge. Setiap item tampil sekali dengan ID induk. Layar, total, dan ekspor memakai filter yang sama. [Catatan Slice 06](Catatan-Pengerjaan-Slice-06.md) |
 | 07 · Pengeluaran Owner | Mencatat tanggal, deskripsi, dan jumlah. Menyediakan ID sistem, pencarian, total, dan XLSX periode berjalan. | Selesai dan di-merge. Kirim ulang menghasilkan satu catatan dengan ID yang sama. Total daftar dan XLSX cocok dengan pembanding dengan selisih Rp0. [Catatan Slice 07](Catatan-Pengerjaan-Slice-07.md) |
-| 08 · Koreksi Owner dan jejak audit | Dilewati karena alur operasional saat ini sudah sesuai kebutuhan. | – |
+| 08 · Diskon katalog | Draf usulan memakai katalog kedua jenis, form Kapster, dan skema terbaru setelah Slice 12. | Owner dapat mengelola diskon. Harga akhir konsisten di form, transaksi, laporan, dan histori Forecasting. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md) |
 | 09 · Rekap lintas periode | Gabungkan hasil Slice 06–07. Sediakan pencarian, filter bulan/jenis, hasil bersih tercatat, dan XLSX. | Selesai dan di-merge. Histori dan rincian Excel cocok dengan filter. Ringkasan halaman dan Excel memuat total pemasukan, total pengeluaran, serta hasil bersih pada periode yang sama dengan selisih Rp0 terhadap pembanding. [Catatan Slice 09](Catatan-Pengerjaan-Slice-09.md) |
 | 10 · Home bulanan | Hitung pemasukan, pengeluaran, dan hasil bersih bulan berjalan dari sumber Rekap. Sajikan dua seri harian dalam bentuk Batang atau Garis dengan tombol seri. | Selesai dan di-merge. Total Home dan Rekap cocok pada bulan yang sama. Pergantian bulan menghitung rentang baru, dan hari tanpa catatan bernilai Rp0. [Catatan Slice 10](Catatan-Pengerjaan-Slice-10.md) |
 | 11 · Histori Forecasting | Generator sintetis, validasi dan impor ulang CSV privat, pemilih sumber bulanan, pembaca tiga bulan, serta kontrak v1. | Selesai diuji dengan selisih Rp0, impor serentak, konflik aktivasi, dan batas WIB. [Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md) |
@@ -379,3 +380,20 @@ Setiap transaksi memiliki minimal satu item yang menghasilkan pemasukan. Form **
 5. Uji form **Produk** dengan penjualan dua unit produk seharga Rp15.000 per unit. Pemasukan Owner memuat satu baris penjualan senilai Rp30.000. Uji penolakan daftar produk kosong dan permintaan yang menyisipkan item layanan.
 6. Uji kirim ulang pada kedua form, penolakan item tidak valid, dan selisih Rp0 sebelum serta sesudah backfill data lama. Pada kasus gagal, jumlah transaksi, jumlah item, dan total pemasukan harus sama dengan keadaan sebelum pengiriman.
 7. Uji bahwa layanan yang diarsipkan hilang dari pilihan Kapster, lalu muncul kembali setelah diaktifkan. Uji penghapusan layanan yang belum tercatat serta perlindungan layanan yang memiliki riwayat.
+
+---
+
+## 12. Usulan Slice 08 — diskon katalog
+
+**Status** Usulan desain. Gunakan ERD revisi Slice 05 untuk relasi katalog, induk transaksi, dan rincian. Diskon aktif menambah atribut pada item katalog. Snapshot menambah atribut pada item transaksi. Kardinalitas, PK, FK, dan indeks tetap mengikuti skema yang berjalan.
+
+| Area | Usulan perubahan |
+| --- | --- |
+| Katalog | `services.discount_percent` dan `products.discount_percent` bertipe `DECIMAL(5,2) NULL`, dengan satu persen aktif per item. `NULL` berarti tanpa diskon. Diskon produk memerlukan `sale_price`. |
+| Snapshot | Tambahkan `original_unit_price DECIMAL(15,0) NULL` dan `discount_percent DECIMAL(5,2) NULL` pada `income_entries` dan `income_product_sales`. Simpan harga akhir pada `income_entries.amount` atau `income_product_sales.unit_price`. |
+| Penyimpanan | Saat simpan, hitung ulang harga dari katalog yang terkunci dan periksa harga akhir pada `quoted_price`. Kegagalan satu item membatalkan pencatatan seluruh transaksi. Kunci kirim ulang tetap berlaku. |
+| Data lama | Kolom baru dapat kosong pada catatan yang belum punya rincian diskon. Nominal lama tetap menjadi sumber nilai laporan. Perubahan dan penghapusan diskon tidak mengubah histori. |
+| Urutan migrasi | Tambahkan migrasi katalog dan snapshot sesudah `0001_01_01_000011_add_demo_import_to_income_transactions.php`. Pertahankan constraint nominal positif dan tambahkan pemeriksaan rentang persen serta konsistensi snapshot. |
+| Laporan dan Forecasting | Jumlahkan harga akhir per layanan atau harga akhir satuan × jumlah produk terjual. Pemasukan kotor adalah penerimaan setelah diskon, sebelum pengeluaran. Pengeluaran tetap dibaca dari `expenses`. Forecasting memakai sumber bulanan yang sama. |
+
+Aturan rentang, pembulatan, kebijakan arsip, contoh hitung, dan rencana pengujian ada di [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md).
