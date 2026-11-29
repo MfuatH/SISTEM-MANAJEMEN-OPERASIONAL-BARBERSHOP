@@ -73,6 +73,6 @@ Slice 05 dimulai dari merge Slice 03. Pekerjaan berikutnya menambahkan penyimpan
 
 ---
 
-## Dampak Slice 08 pada branch dev
+## Dampak Slice 08
 
-Pada branch dev, diskon menampilkan harga akhir terkini pada kedua form Kapster. Sesi dan akses Kapster tetap mengikuti alur yang sudah tersedia. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)
+Pada implementasi gabungan, diskon menampilkan harga akhir terkini pada kedua form Kapster. Sesi dan akses Kapster tetap mengikuti alur yang sudah tersedia. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)

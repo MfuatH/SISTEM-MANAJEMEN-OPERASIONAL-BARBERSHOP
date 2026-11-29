@@ -13,7 +13,7 @@ Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop 
 
 **Home**, **Pemasukan**, dan **Pengeluaran** mengikuti bulan berjalan WIB. **Rekap** menyimpan riwayat lintas bulan, mendukung filter bulan dan jenis, serta menampilkan hasil bersih dari pemasukan dikurangi pengeluaran.
 
-**Slice 08 di branch dev.** Owner dapat menambah, mengubah, atau menghapus diskon per layanan dan produk. Form Kapster otomatis menampilkan harga setelah diskon. [Catatan Slice 08](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md)
+**Diskon katalog.** Owner dapat menambah, mengubah, atau menghapus diskon per layanan dan produk. Form Kapster otomatis menampilkan harga setelah diskon. [Catatan Slice 08](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md)
 
 **Forecasting** aktif secara bawaan. Owner bisa melihat tiga bulan histori dan satu bulan prediksi pemasukan kotor dalam grafik batang atau garis, serta memperbarui prediksi secara manual. [Rincian kebutuhan dan keputusan](docs/pengerjaan-sistem/Desain-Database-MySQL-Barbershop.md#2-perubahan-kebutuhan-dan-keputusan-terbuka)
 
@@ -31,17 +31,17 @@ Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop 
 | 05 | Pencatatan layanan dan produk | Selesai |
 | 06 | Pemasukan Owner | Selesai |
 | 07 | Pengeluaran Owner | Selesai |
-| 08 | Diskon katalog layanan dan produk | Implementasi dan pengujian selesai di branch dev. Siap ditinjau. [Catatan Slice 08](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md) |
+| 08 | Diskon katalog layanan dan produk | Selesai dan terintegrasi di `main`. [Catatan Slice 08](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md) |
 | 09 | Rekap keuangan dan Excel | Selesai |
 | 10 | Dashboard Owner | Selesai |
 | 11 | Histori dan data demo Forecasting | Selesai |
-| 12 | Backend, grafik acuan, dan refresh Forecasting | Selesai diuji |
+| 12 | Model, grafik, dan pembaruan Forecasting | Selesai dan terintegrasi |
 
 ---
 
 ## Status backend dan kesiapan frontend
 
-`main` memuat backend hingga Slice 12 serta desain diskon. Di branch dev `feat/implementasi-backend-frontend-update-diskon`, diskon berjalan bersama tampilan terbaru dari `feature/ui-forecasting`. [Status dev](docs/pengerjaan-sistem/Status-Dev.md) · [Branch implementasi](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/implementasi-backend-frontend-update-diskon) Gunakan `feat/integrasi-backend-frontend` untuk uji manual dengan tampilan Modern Classic. Desain akhir Forecasting menjadi bagian pekerjaan frontend. [Branch integrasi](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/integrasi-backend-frontend) · [Kesiapan tiap halaman](docs/pengerjaan-sistem/Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
+Gunakan `main` untuk pengembangan dan uji aplikasi gabungan. Branch ini memuat backend Slice 01–12, tampilan Modern Classic dan Forecasting, serta diskon katalog Slice 08. Gunakan panduan teknis di bawah setelah mengambil perubahan terbaru. [Status integrasi dan skenario uji](docs/pengerjaan-sistem/Status-Dev.md) · [Kesiapan tiap halaman](docs/pengerjaan-sistem/Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
 
 ---
 
@@ -75,7 +75,7 @@ Rujuk [versi dependensi PHP](composer.lock), [dependensi Python](forecasting/req
 
 ### Struktur folder
 
-Folder berikut dipakai di `main` dan branch integrasi.
+Aplikasi Laravel berada di folder utama repositori.
 
 ```text
 .
@@ -96,6 +96,13 @@ Folder berikut dipakai di `main` dan branch integrasi.
 ```
 
 ### Menjalankan aplikasi untuk pengembangan
+
+Jika repositori sudah tersedia secara lokal, gunakan versi terbaru dari `main`.
+
+```powershell
+git switch main
+git pull --ff-only origin main
+```
 
 1. Aktifkan PHP 8.5 dan MySQL 8.4 di Laragon. Buat database lokal `barbershop_dev` dan pastikan akun MySQL bisa mengaksesnya. Jalankan perintah berikut.
 
@@ -125,6 +132,8 @@ Folder berikut dipakai di `main` dan branch integrasi.
    php artisan migrate
    ```
 
+   Jika `db:show` meminta ekstensi `intl` di Laragon, coba `php -d extension=intl artisan db:show`.
+
 4. Jika database belum memiliki akun Owner, jalankan `php artisan owner:create pemilik --name="Pemilik"` dan isi kata sandi saat diminta. Jalankan server dengan perintah berikut.
 
    ```powershell
@@ -135,7 +144,7 @@ Buka [beranda Kapster](http://127.0.0.1:8000/) atau [login Owner](http://127.0.0
 
 Jika mengembangkan aset lewat Vite, gunakan Node.js 24. Jalankan `npm ci`, lalu `npm run dev` di terminal kedua.
 
-Untuk uji diskon, gunakan branch dev dan terapkan migrasi `000012` dengan `php artisan migrate` pada database pengembangan. Langkah uji Owner dan Kapster ada di [Status Dev](docs/pengerjaan-sistem/Status-Dev.md#cara-uji-lokal).
+Setelah pull, jalankan `php artisan migrate` pada database lokal yang dipakai aplikasi. Untuk diskon, pastikan `php artisan migrate:status` menampilkan migrasi `000012_add_catalog_discounts` sebagai **Ran**. [Skenario uji Owner dan Kapster](docs/pengerjaan-sistem/Status-Dev.md#cara-uji-lokal).
 
 ### Menjalankan pengujian lokal
 

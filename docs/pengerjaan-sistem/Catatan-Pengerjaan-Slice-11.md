@@ -93,6 +93,6 @@ Simulasi merge terhadap branch frontend lokal pada commit 773ce5b menemukan konf
 
 ---
 
-## Dampak Slice 08 pada branch dev
+## Dampak Slice 08
 
-Pada branch dev, diskon membuat sumber bulanan aplikasi membaca nominal penerimaan setelah diskon. Paket demo tetap memakai nominal yang tercatat dalam paket. Saat memilih impor aktual, periksa bahwa total sumber merepresentasikan penerimaan. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)
+Pada implementasi gabungan, diskon membuat sumber bulanan aplikasi membaca nominal penerimaan setelah diskon. Paket demo tetap memakai nominal yang tercatat dalam paket. Saat memilih impor aktual, periksa bahwa total sumber merepresentasikan penerimaan. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)

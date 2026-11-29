@@ -68,6 +68,6 @@ Slice 03 dimulai dari hasil merge PR #3 dan memakai katalog aktif untuk pratinja
 
 ---
 
-## Dampak Slice 08 pada branch dev
+## Dampak Slice 08
 
-Pada branch dev, diskon menambahkan persen opsional pada katalog layanan. Harga katalog tetap menjadi harga awal. Owner menghapus diskon dari item tanpa menghapus item katalognya. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)
+Pada implementasi gabungan, diskon menambahkan persen opsional pada katalog layanan. Harga katalog tetap menjadi harga awal. Owner menghapus diskon dari item tanpa menghapus item katalognya. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)

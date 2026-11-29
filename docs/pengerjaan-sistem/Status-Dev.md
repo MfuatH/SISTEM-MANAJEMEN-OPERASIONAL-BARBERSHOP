@@ -1,20 +1,21 @@
-# Status Dev Sistem Manajemen Operasional Barbershop
+# Status Integrasi Sistem Manajemen Operasional Barbershop
 
-**Cakupan** Implementasi backend dan penyesuaian form diskon Slice 08 pada branch dev gabungan.
+**Cakupan** Backend, frontend, dan penyesuaian form diskon Slice 08 pada `main`.
 
-**Status** Siap untuk review tim dan uji manual. Publikasi tersedia pada branch dev, sementara `main` masih memuat rancangan diskon.
+**Status** Aplikasi gabungan tersedia di `main` untuk pengembangan dan uji manual. Hasil pengujian gabungan tercatat di bawah.
 
 ---
 
 ## Dasar branch dan kesiapan
 
-| Sumber | Peran di branch dev |
+| Sumber | Peran dalam integrasi |
 | --- | --- |
 | `feat/slice-08-input-owner-update-diskon-katalog` · `b9a1910` | Desain hasil wawancara, sudah termasuk dalam `main` pada merge `b2ae06c`. |
-| `feat/integrasi-backend-frontend` · `1897af6` | Integrasi backend dan tampilan Modern Classic sebelum pembaruan frontend Forecasting. |
-| `feature/ui-forecasting` · `3ed4046` | Acuan Blade, tema, sidebar, dan tampilan Forecasting terbaru. |
+| [Snapshot integrasi awal `1897af6`](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/commit/1897af6d1ba8eedef89c6649a90dab4d8f68cd3e) | Integrasi backend dan tampilan Modern Classic sebelum pembaruan frontend Forecasting. |
+| [Snapshot UI Forecasting `3ed4046`](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/commit/3ed40469eb179d241ff70c337a0b729a531a84a2) | Acuan Blade, tema, sidebar, dan tampilan Forecasting terkini. |
+| [Implementasi diskon `f0e40eb`](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/commit/f0e40eb2c556b7ed27d8bd2a257b54cf543cd903) | Integrasi backend, frontend, dan diskon sebelum digabungkan ke `main`. |
 
-| Bagian | Status dev |
+| Bagian | Status di `main` |
 | --- | --- |
 | Owner · Katalog layanan dan produk | Tambah, ubah, dan hapus diskon persen dari pop-up Pemasukan. Kolom harga menampilkan harga akhir dan rincian potongan. |
 | Kapster · Layanan dan Produk | Harga efektif berasal dari server. Pratinjau menampilkan nominal setelah diskon serta total sesuai jumlah. |
@@ -34,13 +35,14 @@
 
 ## Cara uji lokal
 
-1. Ambil branch dev. Gunakan database lokal untuk pengembangan dan ikuti [setup aplikasi](../../README.md#menjalankan-aplikasi-untuk-pengembangan).
+1. Ambil versi terbaru `main`. Gunakan database lokal untuk pengembangan dan ikuti [setup aplikasi](../../README.md#menjalankan-aplikasi-untuk-pengembangan).
 
    ```powershell
-   git fetch origin
-   git switch feat/implementasi-backend-frontend-update-diskon
+   git switch main
+   git pull --ff-only origin main
    php artisan db:show
    php artisan migrate
+   php artisan migrate:status
    php artisan serve --host=127.0.0.1 --port=8000 --no-reload
    ```
 

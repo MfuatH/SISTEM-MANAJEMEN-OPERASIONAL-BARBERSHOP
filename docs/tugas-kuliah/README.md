@@ -22,4 +22,4 @@ Untuk alur operasional terkini, gunakan ringkasan kebutuhan dan keputusan terbar
 
 ## Masukan Owner setelah peragaan
 
-Dalam catatan kebutuhan 29 November 2026, Owner meminta diskon persen untuk layanan dan produk. Catatan Slice 08 memuat kebutuhan, desain, dan hasil pengujian branch dev. Gunakan hasil itu bersama kriteria KP-01 sampai KP-07 saat menyiapkan peninjauan bersama Owner. Gunakan catatan tersebut saat menyelaraskan bukti penerimaan dengan QMP. [Catatan Slice 08](../pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md)
+Dalam catatan kebutuhan 29 November 2026, Owner meminta diskon persen untuk layanan dan produk. Catatan Slice 08 memuat kebutuhan, desain, dan hasil pengujian integrasi. Gunakan hasil itu bersama kriteria KP-01 sampai KP-07 saat menyiapkan peninjauan bersama Owner. Gunakan catatan tersebut saat menyelaraskan bukti penerimaan dengan QMP. [Catatan Slice 08](../pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md)

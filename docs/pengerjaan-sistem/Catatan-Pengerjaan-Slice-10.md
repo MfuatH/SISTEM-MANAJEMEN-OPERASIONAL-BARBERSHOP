@@ -76,6 +76,6 @@ Slice 11 dan 12 mengikuti keputusan tentang data historis serta Forecasting. [Ur
 
 ---
 
-## Dampak Slice 08 pada branch dev
+## Dampak Slice 08
 
-Pada branch dev, diskon menambah pengelolaan persen pada kedua pop-up katalog. Grafik dan kartu Home membaca nominal akhir dari sumber pemasukan yang sama dengan Rekap. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)
+Pada implementasi gabungan, diskon menambah pengelolaan persen pada kedua pop-up katalog. Grafik dan kartu Home membaca nominal akhir dari sumber pemasukan yang sama dengan Rekap. [Catatan Slice 08](Catatan-Pengerjaan-Slice-08.md)

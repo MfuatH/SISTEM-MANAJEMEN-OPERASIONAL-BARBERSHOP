@@ -1,6 +1,6 @@
 # Catatan Pengerjaan Slice 08 — Diskon Katalog Layanan dan Produk
 
-**Status** Implementasi dan pengujian selesai di `feat/implementasi-backend-frontend-update-diskon`. Siap ditinjau oleh tim. [Status dev](Status-Dev.md)
+**Status** Implementasi dan pengujian selesai. Fitur tersedia di `main` bersama frontend Forecasting. [Status integrasi](Status-Dev.md)
 
 **Dasar kebutuhan** Masukan Owner setelah tim memperagakan fitur dan alur kepada pihak barbershop, dicatat pada 29 November 2026. Nomor Slice 08 dipakai untuk diskon katalog. Rencana awal koreksi transaksi dan jejak audit tetap dilewati.
 
@@ -12,7 +12,7 @@
 - Saat Kapster memilih item, harga otomatis menjadi harga awal dikurangi potongan apabila diskon aktif. Diskon layanan berlaku pada form **Layanan**. Diskon penjualan produk berlaku pada bagian produk opsional di form **Layanan** dan pada form **Produk**.
 - Menghapus diskon mengembalikan harga katalog penuh untuk transaksi berikutnya. Nama dan harga transaksi lama tetap tercatat sesuai saat transaksi disimpan.
 
-| Keputusan teknis | Aturan dalam branch dev |
+| Keputusan teknis | Aturan pada implementasi |
 | --- | --- |
 | Model promosi | Satu persen aktif per item sampai diubah atau dihapus. Diskon berlaku per unit item. Kode promo, penjadwalan, penumpukan diskon, dan diskon satu transaksi berada di luar cakupan Slice 08. |
 | Rentang dan presisi | Terima 0,01%–99,99% dengan maksimal dua angka desimal. Nilai kosong berarti tanpa diskon. Tolak 0%, 100%, dan kombinasi yang membuat harga akhir kurang dari Rp1, sesuai batas nominal positif di skema saat ini. |
@@ -26,7 +26,7 @@
 
 Analisis awal memakai `main` pada `ea81e91`. Implementasi memakai dasar gabungan backend `b2ae06c`, branch persiapan Slice 08 `b9a1910` yang sudah masuk melalui PR #25, dan frontend terbaru `3ed4046`.
 
-| Area | Sebelum Slice 08 | Implementasi di branch dev |
+| Area | Sebelum Slice 08 | Implementasi di `main` |
 | --- | --- | --- |
 | Katalog Owner | `services.current_price` dan `products.sale_price` menyimpan harga katalog. Harga jual produk dapat kosong. Kedua katalog dibuka dari Pemasukan dan hanya Owner aktif yang dapat mengubahnya. | Tambah persen diskon opsional di form dan daftar kedua katalog. Tampilkan harga awal, persen, dan harga akhir. Aksi **Hapus diskon** mengosongkan persen pada form untuk disimpan. Item, harga awal, dan relasi transaksi tetap ada. |
 | Form Kapster | `GET /kapster/tambah` dan `GET /kapster/produk` menyediakan katalog aktif. Form mengirim `quoted_price` per item dan menjumlahkan harga dalam rupiah utuh. | Server menyediakan harga awal, persen, dan harga akhir pada kedua form. Browser menampilkan nilai tersebut otomatis dan memakai harga akhir untuk pratinjau total. Kedua form membaca katalog dari controller dan memakai harga akhir. `GET /services/active` tetap menyediakan harga katalog asli melalui `current_price`. |
