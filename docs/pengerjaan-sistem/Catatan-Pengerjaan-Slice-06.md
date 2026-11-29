@@ -61,3 +61,9 @@ Ekspor memakai OpenSpout **5.14.0** dan aritmetika rupiah memakai Brick Math **1
 ## Kelanjutan
 
 Frontend dapat menyambungkan halaman Pemasukan menggunakan `GET /owner/pemasukan` dan `GET /owner/pemasukan/ekspor` dengan parameter `q` yang sama. Pencatatan dan ekspor pengeluaran Owner tersedia di `main` setelah Slice 07 di-merge. [Catatan Slice 07](Catatan-Pengerjaan-Slice-07.md) [Peta kesiapan per tahap](Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap) · [Urutan pengerjaan](Desain-Database-MySQL-Barbershop.md#10-urutan-pengerjaan-per-slice)
+
+---
+
+## Dampak rencana Slice 08
+
+Usulan diskon memakai harga akhir saat simpan untuk daftar, total pencarian, dan XLSX. Satu baris tetap mewakili satu item layanan atau penjualan produk. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)

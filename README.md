@@ -13,6 +13,8 @@ Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop 
 
 **Home**, **Pemasukan**, dan **Pengeluaran** mengikuti bulan berjalan WIB. **Rekap** menyimpan riwayat lintas bulan, mendukung filter bulan dan jenis, serta menampilkan hasil bersih dari pemasukan dikurangi pengeluaran.
 
+**Rencana Slice 08.** Owner akan dapat menambah atau menghapus diskon persen per layanan atau produk. Pilihan Kapster akan menampilkan harga setelah diskon secara otomatis. Fitur masih dalam tahap desain. [Catatan Slice 08](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md)
+
 **Forecasting** aktif secara bawaan. Owner bisa melihat tiga bulan histori dan satu bulan prediksi pemasukan kotor dalam grafik batang atau garis, serta memperbarui prediksi secara manual. [Rincian kebutuhan dan keputusan](docs/pengerjaan-sistem/Desain-Database-MySQL-Barbershop.md#2-perubahan-kebutuhan-dan-keputusan-terbuka)
 
 ---
@@ -29,7 +31,7 @@ Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop 
 | 05 | Pencatatan layanan dan produk | Selesai |
 | 06 | Pemasukan Owner | Selesai |
 | 07 | Pengeluaran Owner | Selesai |
-| 08 | Koreksi Owner dan jejak audit | Dilewati. Alur operasional saat ini sudah sesuai kebutuhan. |
+| 08 | Diskon katalog layanan dan produk | Analisis dan desain selesai. Implementasi menunggu peninjauan. [Catatan Slice 08](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md) |
 | 09 | Rekap keuangan dan Excel | Selesai |
 | 10 | Dashboard Owner | Selesai |
 | 11 | Histori dan data demo Forecasting | Selesai |
@@ -39,7 +41,7 @@ Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop 
 
 ## Status backend dan kesiapan frontend
 
-`main` memuat backend hingga Slice 12 dan halaman acuan Forecasting. Gunakan `feat/integrasi-backend-frontend` untuk uji manual dengan tampilan Modern Classic. Desain akhir Forecasting menjadi bagian pekerjaan frontend. [Branch integrasi](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/integrasi-backend-frontend) · [Kesiapan tiap halaman](docs/pengerjaan-sistem/Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
+`main` memuat fitur backend yang telah diuji hingga Slice 12 dan halaman acuan Forecasting. Diskon Slice 08 tersedia sebagai dokumentasi desain. Gunakan `feat/integrasi-backend-frontend` untuk uji manual dengan tampilan Modern Classic. Desain akhir Forecasting menjadi bagian pekerjaan frontend. [Branch integrasi](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/integrasi-backend-frontend) · [Kesiapan tiap halaman](docs/pengerjaan-sistem/Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
 
 ---
 

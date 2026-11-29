@@ -111,3 +111,9 @@ Saat uji manual, ketiga migrasi diterapkan pada `barbershop_dev`. Perbandingan I
 ## Kelanjutan
 
 Slice 06 sudah memakai rincian layanan dan penjualan produk untuk halaman Pemasukan Owner. Daftar bulan berjalan, pencarian, dan ekspor Excel memakai sumber per item yang sama. [Catatan Slice 06](Catatan-Pengerjaan-Slice-06.md)
+
+---
+
+## Dampak rencana Slice 08
+
+Usulan diskon menghitung harga akhir dari katalog saat simpan, menyimpan snapshot per item, dan memakai mekanisme transaksi serta kirim ulang yang sudah ada. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)
