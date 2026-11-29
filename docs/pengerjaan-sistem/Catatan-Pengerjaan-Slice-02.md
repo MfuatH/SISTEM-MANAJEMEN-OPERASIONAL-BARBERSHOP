@@ -65,3 +65,9 @@ Untuk meninjau alur terbaru dari `main`, buka **Pemasukan → Katalog layanan**.
 | [`19118ef`](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/commit/19118ef7aec1bec163d486934d86ab5d5069c309) | Migrasi katalog, halaman pengelolaan Owner, daftar layanan aktif, dan pengujian. |
 
 Slice 03 dimulai dari hasil merge PR #3 dan memakai katalog aktif untuk pratinjau di form Tambah. [Catatan pengerjaan Slice 03](Catatan-Pengerjaan-Slice-03.md). [Urutan pengerjaan per slice](Desain-Database-MySQL-Barbershop.md#10-urutan-pengerjaan-per-slice)
+
+---
+
+## Dampak rencana Slice 08
+
+Usulan diskon menambahkan persen opsional pada katalog layanan. Harga katalog tetap menjadi harga awal. Owner menghapus diskon dari item tanpa menghapus item katalognya. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)

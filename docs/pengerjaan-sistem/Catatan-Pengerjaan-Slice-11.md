@@ -90,3 +90,9 @@ Simulasi merge terhadap branch frontend lokal pada commit 773ce5b menemukan konf
 ## Referensi
 
 [Desain database dan urutan migrasi](Desain-Database-MySQL-Barbershop.md#6-sumber-histori-dan-forecasting) · [Rencana backend dan kesiapan frontend](Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
+
+---
+
+## Dampak rencana Slice 08
+
+Usulan diskon membuat sumber bulanan aplikasi membaca nominal penerimaan setelah diskon. Paket demo tetap memakai nominal yang tercatat dalam paket. Saat memilih impor aktual, periksa bahwa total sumber merepresentasikan penerimaan. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)

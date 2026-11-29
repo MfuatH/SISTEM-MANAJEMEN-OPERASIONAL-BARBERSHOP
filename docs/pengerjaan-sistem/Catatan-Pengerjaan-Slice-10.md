@@ -73,3 +73,9 @@ Suite Laravel lulus dengan **60 tes dan 869 asersi** pada MySQL 8.4.3 di `barber
 ## Kelanjutan
 
 Slice 11 dan 12 mengikuti keputusan tentang data historis serta Forecasting. [Urutan pengerjaan](Desain-Database-MySQL-Barbershop.md#10-urutan-pengerjaan-per-slice)
+
+---
+
+## Dampak rencana Slice 08
+
+Usulan diskon menambah pengelolaan persen pada kedua pop-up katalog. Grafik dan kartu Home membaca nominal akhir dari sumber pemasukan yang sama dengan Rekap. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)

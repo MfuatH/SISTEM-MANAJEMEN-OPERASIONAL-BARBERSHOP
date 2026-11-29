@@ -70,3 +70,9 @@ Keputusan K3 untuk Slice 05 menetapkan tepat satu layanan per pencatatan. Jika p
 ## Kelanjutan
 
 Slice 05 dimulai dari merge Slice 03. Pekerjaan berikutnya menambahkan penyimpanan satu layanan per pencatatan, snapshot harga, dan perlindungan terhadap kirim ulang. [Catatan Pengerjaan Slice 05](Catatan-Pengerjaan-Slice-05.md)
+
+---
+
+## Dampak rencana Slice 08
+
+Usulan diskon menampilkan harga akhir terkini pada kedua form Kapster. Sesi dan akses Kapster tetap mengikuti alur yang sudah tersedia. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)

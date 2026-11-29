@@ -63,4 +63,10 @@ Uji juga mencakup batas awal bulan WIB, akses khusus Owner, dan penyimpanan desk
 
 ## Kelanjutan
 
-Slice 08 sempat ditunda pada 18 November 2026 dan kemudian dilewati karena alur operasional saat ini sudah sesuai kebutuhan. Slice 10 memakai sumber yang sama dengan Rekap untuk kartu total dan grafik harian Owner. [Catatan Slice 10](Catatan-Pengerjaan-Slice-10.md)
+Pekerjaan koreksi transaksi yang semula bernomor 08 dilewati. Nomor tersebut kini digunakan untuk usulan diskon katalog dari hasil wawancara Owner. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md) Slice 10 memakai sumber yang sama dengan Rekap untuk kartu total dan grafik harian Owner. [Catatan Slice 10](Catatan-Pengerjaan-Slice-10.md)
+
+---
+
+## Dampak rencana Slice 08
+
+Untuk usulan diskon, nilai pemasukan kotor pada rincian dan ringkasan memakai penerimaan setelah diskon. Hasil bersih tetap dikurangi pengeluaran tercatat. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)
