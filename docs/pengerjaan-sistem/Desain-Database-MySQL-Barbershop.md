@@ -52,7 +52,7 @@ Satu Owner dapat mencatat nol hingga banyak pengeluaran. Satu record `sessions` 
 | Harga dan diskon | Kapster memakai harga katalog. | K12 menambahkan rencana diskon persen per layanan dan produk berdasarkan wawancara Owner. |
 | Pengeluaran | Kasir mencatat tanggal, deskripsi, dan nominal. | Owner memasukkan tanggal, deskripsi, dan jumlah. Sistem menerbitkan ID pengeluaran. Riwayat mendukung pencarian dan ekspor Excel. |
 | Laporan | Dashboard harian, mingguan, dan bulanan dengan rekap periode. | Home, Pemasukan, dan Pengeluaran menampilkan bulan berjalan. Home menampilkan total pemasukan, pengeluaran, dan hasil bersih serta grafik harian. Rekap menyajikan histori seluruh periode dan mendukung filter serta ekspor. |
-| Peramalan | Satu Regresi Linier Python dengan proyeksi bulanan. | Tiga bulan historis lengkap WIB untuk memprediksi satu bulan berikutnya. Slice 11 menyediakan histori sintetis dan kontrak. Slice 12 mencakup model dan halaman. |
+| Peramalan | Satu Regresi Linier Python dengan proyeksi bulanan. | Tiga bulan historis lengkap WIB untuk memprediksi satu bulan berikutnya. Slice 11 menyediakan histori contoh dan kontrak. Slice 12 mencakup model dan halaman. |
 
 ### Keputusan dan dampak skema
 
@@ -65,7 +65,7 @@ Satu Owner dapat mencatat nol hingga banyak pengeluaran. Satu record `sessions` 
 | K5 | **Dikonfirmasi.** Home, Pemasukan, dan Pengeluaran memakai bulan berjalan. Rekap mencakup seluruh histori. | Pada pergantian bulan, halaman bulanan memakai rentang baru. Rekap tetap dapat membaca bulan sebelumnya dan menyediakan filter bulan atau jenis. |
 | K6 | **Dikonfirmasi.** Pencatatan memakai layanan dan nominal, dengan aksi Kapster sebatas menambah. **Tafsiran draf.** Koreksi dan pembatalan yang diaktifkan berada di area Owner. | Slice 05 memakai waktu server dalam UTC. Kebutuhan mencatat pemasukan mundur masih terbuka. Rencana koreksi dan audit transaksi dilewati. Nomor Slice 08 digunakan untuk diskon pada K12. Metode pembayaran dikeluarkan dari skema. |
 | K7 | **Dikonfirmasi.** Owner dan Admin adalah dua sebutan untuk akun yang sama. | Satu jenis akun Owner. Slice 01 menambahkan username dan menghapus atribut email akun. |
-| K8 | **Dikonfirmasi.** Data awal sintetis, 14–15 transaksi per hari operasional, tiga bulan historis, dan satu bulan prediksi. | Slice 11 menerapkan target pemasukan kotor dan bulan target pertama setelah tiga bulan lengkap WIB. Asumsi dataset mencakup Juli–Oktober 2026 dan nama pelanggan sebagian kosong. Pemetaan file aktual dan ambang MAE masih terbuka. |
+| K8 | **Dikonfirmasi.** Data awal contoh, 14–15 transaksi per hari operasional, tiga bulan historis, dan satu bulan prediksi. | Slice 11 menerapkan target pemasukan kotor dan bulan target pertama setelah tiga bulan lengkap WIB. Asumsi dataset mencakup Juli–Oktober 2026 dan nama pelanggan sebagian kosong. Pemetaan file aktual dan ambang MAE masih terbuka. |
 | K9 | **Dikonfirmasi.** Dashboard Kapster memiliki tombol **Layanan** dan **Produk**. Form Layanan memuat minimal satu layanan dan bagian penjualan produk opsional. Form Produk mencatat penjualan saja. Owner mengisi katalog. | Pemasukan menjumlahkan layanan dan produk terjual. Kolom pemakaian produk dipertahankan untuk membaca catatan lama. Kebutuhan pencatatan stok masih terbuka. |
 | K10 | **Dikonfirmasi.** Rekap komisi bulanan Kapster berada di luar lingkup aplikasi. | Foto rekap komisi menjadi acuan proses manual. Rancangan pemasukan hanya memakai nilai layanan dan penjualan produk. |
 | K11 | **Dikonfirmasi 18 November 2026.** Rekap menampilkan hasil bersih dari pemasukan dan pengeluaran tercatat. | Slice 09 menghitung total pemasukan dikurangi total pengeluaran pada periode WIB yang sama. Tampilkan hasilnya pada Rekap dan XLSX. |
@@ -179,7 +179,7 @@ Rekap menampilkan tanggal pemasukan dalam WIB dan tanggal pengeluaran sesuai `in
 
 ## 6. Sumber histori dan Forecasting
 
-Slice 11 menyediakan data sintetis Juli–Oktober 2026. Pemasukan kotor dihitung dari harga saat pencatatan, mencakup layanan dan produk terjual. Alur membandingkan nominal item dengan rekap bulanan dari CSV privat. Impor agregat menyimpan total bulanan dan metadata. Impor demo lokal Slice 12 mencatat induk dan item ke tabel Pemasukan asli agar histori tampil di Rekap. ID batch tercatat di `income_transactions.demo_import_id` dan harga disimpan sebagai snapshot.
+Slice 11 menyediakan data contoh Juli–Oktober 2026. Pemasukan kotor dihitung dari harga saat pencatatan, mencakup layanan dan produk terjual. Alur membandingkan nominal item dengan rekap bulanan dari CSV privat. Impor agregat menyimpan total bulanan dan metadata. Unggah manual CSV/XLSX menyimpan agregat pada histori Forecasting. Kolom `income_transactions.demo_import_id` tetap membaca asal data untuk catatan lama.
 
 Bulan target memakai tiga bulan kalender WIB berurutan yang berakhir sebelum target. Contohnya Agustus–Oktober menjadi input untuk November. Juli–September dapat dipakai pada uji retrospektif Oktober. Slice 12 menjalankan Regresi Linier Python secara internal, menghitung MAE, dan menampilkan hasil ke Owner aktif. [Kontrak respons v1](../../forecasting/contract/v1/README.md) · [Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md)
 
@@ -191,7 +191,7 @@ Bulan target memakai tiga bulan kalender WIB berurutan yang berakhir sebelum tar
 | --- | --- | --- |
 | `id` | `ID` | PK. |
 | `dataset_version` | `VARCHAR(80)` | Versi dataset dari manifest. |
-| `data_kind` | `VARCHAR(24)` | `synthetic` atau `actual`. |
+| `data_kind` | `VARCHAR(24)` | `uploaded` untuk unggahan. Nilai paket lama tetap dibaca. |
 | `manifest_sha256` | `CHAR(64)` | SHA-256 manifest. Bagian dari UQ identitas batch. |
 | `mapping_version` | `VARCHAR(40)` | Versi format `csv-v1`. UQ bersama `manifest_sha256`. |
 | `imported_at` | `DATETIME` | Waktu batch pertama kali disimpan dalam UTC. |
@@ -313,8 +313,8 @@ Contoh mengikuti keputusan satu layanan per simpan dan memakai harga katalog. `L
 | 08 · Diskon katalog | Tersedia di `main` dengan katalog kedua jenis, form Kapster, dan migrasi `000012`. | Owner dapat mengelola diskon. Harga akhir konsisten di form, transaksi, laporan, dan histori Forecasting. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md) |
 | 09 · Rekap lintas periode | Gabungkan hasil Slice 06–07. Sediakan pencarian, filter bulan/jenis, hasil bersih tercatat, dan XLSX. | Selesai dan di-merge. Histori dan rincian Excel cocok dengan filter. Ringkasan halaman dan Excel memuat total pemasukan, total pengeluaran, serta hasil bersih pada periode yang sama dengan selisih Rp0 terhadap pembanding. [Catatan Slice 09](Catatan-Pengerjaan-Slice-09.md) |
 | 10 · Home bulanan | Hitung pemasukan, pengeluaran, dan hasil bersih bulan berjalan dari sumber Rekap. Sajikan dua seri harian dalam bentuk Batang atau Garis dengan tombol seri. | Selesai dan di-merge. Total Home dan Rekap cocok pada bulan yang sama. Pergantian bulan menghitung rentang baru, dan hari tanpa catatan bernilai Rp0. [Catatan Slice 10](Catatan-Pengerjaan-Slice-10.md) |
-| 11 · Histori Forecasting | Generator sintetis, validasi dan impor ulang CSV privat, pemilih sumber bulanan, pembaca tiga bulan, serta kontrak v1. | Selesai diuji dengan selisih Rp0, impor serentak, konflik aktivasi, dan batas WIB. [Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md) |
-| 12 · Model dan halaman Forecasting | Jalankan satu Regresi Linier internal dengan tiga bulan historis. | Backend dan acuan selesai diuji. Tersedia grafik Batang atau Garis untuk tiga bulan historis dan satu prediksi, evaluasi MAE sintetis, pemutakhiran terjadwal, serta akses Owner. [Catatan Slice 12](Catatan-Pengerjaan-Slice-12.md) |
+| 11 · Histori Forecasting | Validasi dan unggah ulang file histori, pemilih sumber bulanan, pembaca tiga bulan, serta kontrak v1. | Selesai diuji dengan selisih Rp0, impor serentak, konflik aktivasi, dan batas WIB. [Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md) |
+| 12 · Model dan halaman Forecasting | Jalankan satu Regresi Linier internal dengan tiga bulan historis. | Backend dan acuan selesai diuji. Tersedia grafik Batang atau Garis untuk tiga bulan historis dan satu prediksi, evaluasi MAE contoh, pemutakhiran terjadwal, serta akses Owner. [Catatan Slice 12](Catatan-Pengerjaan-Slice-12.md) |
 
 Lihat peta kesiapan untuk menentukan halaman yang sudah dapat memakai alur backend dari `main`. [Peta kesiapan per tahap](Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
 

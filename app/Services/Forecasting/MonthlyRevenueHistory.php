@@ -17,7 +17,7 @@ class MonthlyRevenueHistory
         return DB::transaction(function () use ($package, $activate, $ownerId): int {
             $identity = [
                 'manifest_sha256' => $package->manifestHash,
-                'mapping_version' => HistoryPackage::MAPPING_VERSION,
+                'mapping_version' => $package->mappingVersion,
             ];
             DB::table('historical_imports')->upsert([$identity + [
                 'dataset_version' => $package->version,
@@ -45,6 +45,53 @@ class MonthlyRevenueHistory
 
             return $importId;
         }, attempts: 3);
+    }
+
+    public function uploadSources(array $months): array
+    {
+        $selected = DB::table('forecast_month_sources')
+            ->whereIn('month_start', $months)->get()->keyBy('month_start');
+        $sources = [];
+        foreach ($months as $month) {
+            $sources[$month] = $this->currentSource($month, $selected->get($month));
+        }
+
+        return $sources;
+    }
+
+    public function confirmUpload(HistoryPackage $package, array $choices, array $previousSources, int $ownerId): void
+    {
+        DB::transaction(function () use ($package, $choices, $previousSources, $ownerId): void {
+            $batch = $this->import($package, false, $ownerId);
+            foreach ($choices as $month => $choice) {
+                if ($choice !== 'import') {
+                    continue;
+                }
+
+                $current = DB::table('forecast_month_sources')->where('month_start', $month)->lockForUpdate()->first();
+                $source = $this->currentSource($month, $current);
+                if ($source !== $previousSources[$month] && $source !== "import:$batch") {
+                    throw new LogicException('Sumber bulan sudah berubah. Unggah ulang file untuk melihat sumber terbaru.');
+                }
+
+                DB::table('historical_monthly_revenues')->where('import_id', $batch)
+                    ->where('month_start', $month)->update(['is_complete' => true]);
+                DB::table('forecast_month_sources')->upsert([
+                    ['month_start' => $month, 'source' => 'import', 'import_id' => $batch],
+                ], ['month_start'], ['source', 'import_id']);
+            }
+        }, attempts: 3);
+    }
+
+    private function currentSource(string $month, ?object $selected): ?string
+    {
+        if ($selected !== null) {
+            return $selected->source === 'import' ? 'import:'.$selected->import_id : 'application';
+        }
+
+        $totals = $this->applicationMonth(CarbonImmutable::parse($month, OwnerReport::TIMEZONE));
+
+        return $totals['transaction_count'] === 0 ? null : 'application';
     }
 
     public function selectSource(string $month, string $source, ?int $importId): void

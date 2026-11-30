@@ -83,7 +83,7 @@ class OwnerForecastingTest extends TestCase
             ->assertJsonPath('evaluation.mae_idr', '290000')->assertJsonPath('evaluation.baseline_mae_idr', '219000')
             ->assertJsonPath('evaluation.test_months', 1)->assertJsonPath('evaluation.field_accuracy_verified', false);
         $page = $this->get(route('owner.forecasting.index'))->assertOk()
-            ->assertSee('Rp8.573.667')->assertSee('Data sintetis')->assertSee('Rp290.000')->assertSee('Rp219.000')
+            ->assertSee('Rp8.573.667')->assertDontSee('Data sintetis')->assertDontSee('class="owner-alert', false)->assertSee('Rp290.000')->assertSee('Rp219.000')
             ->assertSee('Histori dan prediksi pemasukan')->assertSee('name="forecast-chart-type" value="bar" checked', false)
             ->assertSee('name="forecast-chart-type" value="line"', false)->assertSee('data-projection', false)
             ->assertSee('js/owner-dashboard.js')
@@ -173,7 +173,7 @@ class OwnerForecastingTest extends TestCase
         $this->get(route('owner.forecasting.index'))->assertOk()->assertSee('Perbarui prediksi');
         $this->getJson(route('owner.forecasting.data'))->assertJsonPath('status', 'stale');
         $this->post(route('owner.forecasting.refresh'))->assertStatus(303)
-            ->assertRedirect(route('owner.forecasting.index'))->assertSessionHas('forecast_refresh', 'Prediksi berhasil diperbarui.');
+            ->assertRedirect(route('owner.forecasting.index'))->assertSessionMissing('forecast_refresh');
         Process::assertRanTimes(fn (): bool => true, 2);
         $this->getJson(route('owner.forecasting.data'))->assertJsonPath('status', 'ready')->assertJsonPath('actual.2.amount', '8792001');
     }

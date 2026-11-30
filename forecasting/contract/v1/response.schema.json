@@ -98,6 +98,13 @@
           },
           "complete": {
             "const": true
+          },
+          "source": {
+            "enum": [
+              "application",
+              "import",
+              null
+            ]
           }
         }
       }
@@ -141,7 +148,8 @@
                 "not_evaluated",
                 "evaluated_synthetic",
                 "evaluated_actual",
-                "evaluated_mixed"
+                "evaluated_mixed",
+                "evaluated_uploaded"
               ]
             },
             "data_kind": {
@@ -169,6 +177,13 @@
       "type": "array",
       "items": {
         "type": "string"
+      }
+    },
+    "missing_months": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/month"
       }
     }
   },
@@ -226,7 +241,8 @@
         null,
         "synthetic",
         "actual",
-        "mixed"
+        "mixed",
+        "uploaded"
       ]
     }
   }
