@@ -40,17 +40,6 @@
         </form>
     @endif
 
-    @if (session('forecast_refresh'))
-        <p class="owner-alert" role="status">{{ session('forecast_refresh') }}</p>
-    @endif
-
-    @if ($message !== null)
-        <p class="owner-alert owner-alert-warn" role="status">{{ $message }}</p>
-    @endif
-    @foreach ($forecast['warnings'] as $warning)
-        <p class="owner-alert owner-alert-warn">{{ $warning }}</p>
-    @endforeach
-
     @if ($prediction !== null)
         <p class="owner-total"><strong>Prediksi {{ $monthLabel($prediction['month']) }}: <span class="owner-total-value">{{ $money($prediction['amount']) }}</span></strong></p>
     @endif
@@ -60,39 +49,50 @@
         </p>
     @endif
 
-    @if ($points !== [])
+    @if ($points !== [] || $message !== null)
         <section class="dashboard-chart-section forecast-chart" aria-labelledby="forecast-series" @if ($hasHistory) data-dashboard-chart @endif>
             <h2 id="forecast-series">Pemasukan bulanan</h2>
+
+            @if ($message !== null)
+                <p class="owner-meta">{{ $message }}</p>
+            @endif
+            @if (! empty($forecast['missing_months']))
+                <p class="owner-meta">Periode yang diperlukan {{ implode(', ', array_map($monthLabel, $forecast['missing_months'])) }}.</p>
+            @endif
 
             @if ($hasHistory)
                 @include('owner.forecasting.chart')
             @endif
 
-            <details @if (! $hasHistory) open @endif>
-                <summary>Lihat angka per bulan</summary>
-                <div class="table-scroll">
-                    <table>
-                        <caption>Histori dan prediksi pemasukan</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Bulan WIB</th>
-                                <th scope="col">Jenis</th>
-                                <th scope="col" class="number">Nominal</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($points as $point)
-                                @php($kind = isset($point['complete']) ? 'Historis' : 'Prediksi')
+            @if ($points !== [])
+                <details @if (! $hasHistory) open @endif>
+                    <summary>Lihat angka per bulan</summary>
+                    <div class="table-scroll">
+                        <table>
+                            <caption>Histori dan prediksi pemasukan</caption>
+                            <thead>
                                 <tr>
-                                    <th scope="row">{{ $monthLabel($point['month']) }}</th>
-                                    <td><span class="badge {{ $kind === 'Historis' ? 'badge-income' : 'badge-expense' }}">{{ $kind }}</span></td>
-                                    <td class="number amount">{{ $money($point['amount']) }}</td>
+                                    <th scope="col">Bulan WIB</th>
+                                    <th scope="col">Jenis</th>
+                                    <th scope="col">Sumber</th>
+                                    <th scope="col" class="number">Nominal</th>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </details>
+                            </thead>
+                            <tbody>
+                                @foreach ($points as $point)
+                                    @php($kind = isset($point['complete']) ? 'Historis' : 'Prediksi')
+                                    <tr>
+                                        <th scope="row">{{ $monthLabel($point['month']) }}</th>
+                                        <td><span class="badge {{ $kind === 'Historis' ? 'badge-income' : 'badge-expense' }}">{{ $kind }}</span></td>
+                                        <td>{{ match ($point['source'] ?? null) { 'import' => 'Impor file', 'application' => 'Transaksi aplikasi', default => '—' } }}</td>
+                                        <td class="number amount">{{ $money($point['amount']) }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            @endif
         </section>
     @endif
 
@@ -114,14 +114,10 @@
                         <dd>{{ $money($evaluation['baseline_mae_idr']) }}</dd>
                     </div>
                 </dl>
-                @if ($evaluation['data_kind'] === 'synthetic')
-                    <p class="owner-alert owner-alert-warn">Evaluasi menggunakan data sintetis. Akurasi lapangan belum terverifikasi.</p>
-                @elseif ($evaluation['data_kind'] === 'mixed')
-                    <p class="owner-alert owner-alert-warn">Evaluasi menggunakan gabungan data aktual dan sintetis.</p>
-                @endif
             @else
                 <p class="owner-meta">Evaluasi memerlukan satu bulan pembanding dari histori lengkap.</p>
             @endif
         </section>
     @endif
+    @include('owner.forecasting.history')
 @endsection

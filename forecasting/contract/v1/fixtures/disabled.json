@@ -13,5 +13,6 @@
   "predictions": [],
   "evaluation": null,
   "warnings": [],
-  "status": "disabled"
+  "status": "disabled",
+  "missing_months": []
 }

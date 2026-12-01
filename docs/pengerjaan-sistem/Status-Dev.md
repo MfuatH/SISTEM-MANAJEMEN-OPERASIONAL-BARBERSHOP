@@ -2,7 +2,7 @@
 
 **Cakupan** Backend, frontend, dan penyesuaian form diskon Slice 08 pada `main`.
 
-**Status** Aplikasi gabungan tersedia di `main` untuk pengembangan dan uji manual. Hasil pengujian gabungan tercatat di bawah.
+**Status** Versi dasar tersedia di `main`. Revisi unggah Forecasting tersedia untuk review pada branch Slice 11 dan Slice 12. [Catatan revisi](Catatan-Pengerjaan-Slice-12.md#revisi-unggah-histori-csv-dan-xlsx)
 
 ---
 
@@ -35,7 +35,7 @@
 
 ## Cara uji lokal
 
-1. Ambil versi terbaru `main`. Gunakan database lokal untuk pengembangan dan ikuti [setup aplikasi](../../README.md#menjalankan-aplikasi-untuk-pengembangan).
+1. Ambil versi terbaru `main`. Gunakan database lokal untuk pengembangan dan ikuti [setup aplikasi](../Detail-Teknis-dan-Penggunaan.md#menjalankan-aplikasi-untuk-pengembangan).
 
    ```powershell
    git switch main
@@ -49,6 +49,14 @@
 2. Masuk sebagai Owner dan buka salah satu katalog dari **Pemasukan**. Ubah layanan Rp18.000, isi **Diskon (%)** dengan 10, lalu klik **Simpan**. Atur juga diskon untuk produk yang mempunyai harga jual. Daftar katalog menampilkan harga akhir serta harga awal.
 3. Pada sesi Kapster, coba kedua tombol **Layanan** dan **Produk**. Layanan Rp18.000 dengan diskon 10% tampil Rp16.200. Ubah jumlah produk dan cocokkan total sebelum menyimpan.
 4. Kembali sebagai Owner dan klik **Hapus diskon**, lalu **Simpan**. Pada pencatatan berikutnya harga kembali ke harga awal. Cocokkan transaksi lama pada Pemasukan, grafik, Rekap, dan ekspor. Gunakan [contoh pembanding](Catatan-Pengerjaan-Slice-08.md#contoh-hitung) untuk hitungan lengkap.
-5. Untuk melihat grafik Forecasting, gunakan [panduan Forecasting](../../README.md#menjalankan-forecasting-owner). Histori transaksi dari database akan mengikuti nominal saat pencatatan.
+5. Untuk melihat grafik Forecasting, gunakan [panduan Forecasting](../Detail-Teknis-dan-Penggunaan.md#menjalankan-forecasting-owner). Histori transaksi dari database akan mengikuti nominal saat pencatatan.
 
 Setelah review manual, tambahkan temuannya pada [Catatan Pengerjaan Slice 08](Catatan-Pengerjaan-Slice-08.md).
+
+---
+
+## Review revisi Forecasting
+
+Gunakan `feat/slice-12-forecasting` sebagai acuan Slice 12 dan jalankan `php artisan migrate` pada skema lokal sebelum menguji unggahan. `feat/slice-11-data-historis` menjadi acuan perubahan histori. Regresi revisi pada MySQL 8.4.3 lulus **85 tes dan 1.222 asersi**.
+
+[Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md#revisi-unggah-histori-csv-dan-xlsx) · [Catatan Slice 12](Catatan-Pengerjaan-Slice-12.md#revisi-unggah-histori-csv-dan-xlsx)

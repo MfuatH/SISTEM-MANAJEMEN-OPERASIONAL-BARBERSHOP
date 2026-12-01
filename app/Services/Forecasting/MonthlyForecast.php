@@ -88,10 +88,15 @@ class MonthlyForecast
         $context = $this->context();
         $snapshot = $this->snapshot();
         if ($context['window']['status'] === 'available' && $snapshot !== null && $snapshot['fingerprint'] === $context['hash']) {
-            return $snapshot['response'];
+            return array_replace($snapshot['response'], ['warnings' => [], 'missing_months' => []]);
         }
         if ($snapshot !== null && $snapshot['response']['status'] === 'ready') {
-            return array_replace($snapshot['response'], ['status' => 'stale', 'reason_code' => 'refresh_required']);
+            return array_replace($snapshot['response'], [
+                'status' => 'stale',
+                'reason_code' => 'refresh_required',
+                'warnings' => [],
+                'missing_months' => $context['window']['missing_months'],
+            ]);
         }
         if ($context['window']['status'] !== 'available') {
             return $this->response('insufficient_data', 'incomplete_history', $context['window']);
@@ -172,13 +177,15 @@ class MonthlyForecast
 
     private function response(string $status, ?string $reason, ?array $window = null): array
     {
-        $actual = $window === null ? [] : $this->points($window);
-        $kind = $window['data_kind'] ?? null;
-        $warnings = match ($kind) {
-            'synthetic' => ['Data sintetis untuk demonstrasi dan pengujian.'],
-            'mixed' => ['Deret menggunakan gabungan data aktual dan sintetis.'],
-            default => [],
-        };
+        $actual = array_map(
+            fn (array $point): array => [
+                'month' => $point['month'],
+                'amount' => $point['amount'],
+                'complete' => true,
+                'source' => $point['source'] ?? null,
+            ],
+            $window['actual'] ?? [],
+        );
 
         return [
             'schema_version' => 1,
@@ -187,7 +194,7 @@ class MonthlyForecast
             'target' => 'gross_revenue',
             'currency' => 'IDR',
             'timezone' => OwnerReport::TIMEZONE,
-            'data_kind' => $kind,
+            'data_kind' => $window['data_kind'] ?? null,
             'training_window_months' => 3,
             'horizon_months' => 1,
             'data_through' => $actual === [] ? null : end($actual)['month'],
@@ -195,7 +202,8 @@ class MonthlyForecast
             'actual' => $actual,
             'predictions' => [],
             'evaluation' => null,
-            'warnings' => $warnings,
+            'warnings' => [],
+            'missing_months' => $window['missing_months'] ?? [],
         ];
     }
 
