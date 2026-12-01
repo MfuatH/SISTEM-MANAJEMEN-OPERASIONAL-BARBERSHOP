@@ -38,7 +38,11 @@ jobs:
             -e MYSQL_ROOT_PASSWORD=railway-ci-root -e MYSQL_DATABASE=barbershop_test \
             -e MYSQL_USER=barbershop -e MYSQL_PASSWORD=railway-ci-app mysql:8.4 \
             --innodb-buffer-pool-size=64M --performance-schema=OFF
-          until docker exec barbershop-db mysql -h 127.0.0.1 -ubarbershop -prailway-ci-app barbershop_test -e 'SELECT 1' >/dev/null 2>&1; do
+          for attempt in {1..45}; do
+            if docker exec barbershop-db mysql -h 127.0.0.1 -ubarbershop -prailway-ci-app barbershop_test -e 'SELECT 1' >/dev/null 2>&1; then
+              break
+            fi
+            test "$attempt" -lt 45
             sleep 2
           done
 
@@ -48,7 +52,7 @@ jobs:
             -p 127.0.0.1:18080:8080 \
             -e APP_ENV=production -e APP_DEBUG=false -e APP_KEY="$key" \
             -e APP_URL=https://example.up.railway.app -e SESSION_SECURE_COOKIE=true \
-            -e DB_HOST=barbershop-db -e DB_PORT=3306 -e DB_DATABASE=barbershop_test \
+            -e DB_CONNECTION=mysql -e DB_HOST=barbershop-db -e DB_PORT=3306 -e DB_DATABASE=barbershop_test \
             -e DB_USERNAME=barbershop -e DB_PASSWORD=railway-ci-app \
             -e SESSION_DRIVER=database -e CACHE_STORE=database -e FORECAST_SCHEDULE_TOKEN="$token" \
             barbershop-railway:ci

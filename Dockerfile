@@ -8,6 +8,7 @@ FROM composer:2 AS composer
 FROM php:8.5-apache-bookworm
 
 ENV PORT=8080 \
+    DB_CONNECTION=mysql \
     FORECAST_PYTHON=/opt/forecasting/bin/python \
     FORECAST_SNAPSHOT_STORE=database \
     OPENBLAS_NUM_THREADS=1 \
