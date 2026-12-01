@@ -57,6 +57,7 @@ Dibawah ini dijelaskan terkait teknologi apa saja yang digunakan beserta fungsin
 ### 2.1 Halaman Umum
 
 **1. Beranda (Halaman Masuk Kapster)**
+![Sistem Manajemen Operasional Barbershop](Assets/beranda.jpeg)
 Halaman awal sistem dengan dua panel. Panel kiri berisi identitas "Pangkas Rambut Upin Ipin 11", slogan, dan tiga poin keunggulan sistem. Panel kanan berisi formulir "Nama Kapster" dengan tombol "Mulai sesi Kapster", serta tombol "Masuk Owner bagi pemilik. Garis barber pole memisahkan kedua panel.
 
 **2. Halaman Masuk Owner**
