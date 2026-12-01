@@ -71,11 +71,11 @@ Memakai tata letak yang sama dengan beranda agar konsisten. Panel kanan berisi f
 Halaman utama setelah kapster memulai sesi. Bilah atas menampilkan nama kapster dan tombol "Akhiri sesi". Terdapat dua kartu pilihan, "Layanan" dan "Produk", untuk memilih jenis pencatatan. Di bawahnya ada tabel "Pencatatan hari ini" (transaksi, waktu, nama pelanggan, item, jumlah, nilai) yang menggulir sendiri bila datanya banyak. Saat belum ada data, tampil keterangan "Belum ada pencatatan."
 
 **4. Pencatatan Layanan**
-![Sistem Manajemen Operasional Barbershop](Assets/dashboard-kapster-pencatatan-layanan.jpeg)
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-kapster-Pencatatan-layanan.jpeg)
 Form untuk mencatat layanan yang dikerjakan kapster (pilihan layanan, nama pelanggan opsional, harga, dan produk yang dipakai). Pada tangkapan layar tampil kondisi awal "Belum ada layanan aktif" karena katalog layanan belum diisi owner. Tersedia tautan "Kembali ke dashboard".
 
 **5. Penjualan Produk**
-![Sistem Manajemen Operasional Barbershop](Assets/dashboard-kapster-pencatatan-produk.jpeg)
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-kapster-Pencatatan-produk.jpeg)
 Form untuk mencatat penjualan produk. Pada tangkapan layar tampil "Belum ada produk aktif dengan harga jual" karena produk belum memiliki harga jual di katalog.
 
 ### 2.3 Area Owner
