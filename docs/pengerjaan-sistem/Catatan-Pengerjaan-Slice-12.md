@@ -1,8 +1,8 @@
 # Catatan Pengerjaan Slice 12 — Forecasting Owner
 
-**Status** Backend dan tampilan Forecasting sudah terintegrasi di `main`. Tampilan menggunakan hasil dari branch `feature/ui-forecasting`.
+**Status** Versi dasar Forecasting dan tampilan sudah terintegrasi di `main`. Revisi unggah histori telah diuji dan tersedia untuk review di `feat/slice-12-forecasting-backend`. [Branch Slice 12](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/slice-12-forecasting-backend)
 
-**Fondasi** Slice 12 memakai histori Slice 11 terbaru `877891b`. Kandidat backend untuk `main` memakai komit implementasi Forecasting, beserta halaman acuan. Dependensi yang diuji adalah PHP 8.5.12, Laravel 13.42.0, MySQL 8.4.3 LTS, Python 3.14.0, dan scikit-learn 1.9.0. [Dependensi Python](../../forecasting/requirements.txt)
+**Fondasi** Versi awal Slice 12 memakai histori Slice 11 pada komit `877891b`. Revisi menyatukan unggahan dan histori Slice 11 dengan Forecasting Owner yang sudah berjalan. Dependensi yang diuji adalah PHP 8.5.12, Laravel 13.42.0, MySQL 8.4.3 LTS, Python 3.14.0, dan scikit-learn 1.9.0. [Dependensi Python](../../forecasting/requirements.txt)
 
 ---
 
@@ -46,7 +46,7 @@ Unduh contoh CSV dari halaman Forecasting atau gunakan file CSV/XLSX dengan head
 
 ### Penggunaan dengan data operasional
 
-Gunakan catatan transaksi asli pada database operasional. Cek tiga bulan WIB terakhir yang sudah tutup melalui Rekap dan `php artisan forecast:history-window`. Pastikan `data_kind` bernilai `actual` sebelum memakai hasil untuk operasional. Histori lama bisa memakai batch CSV aktual tervalidasi jika diperlukan. [Langkah operasional di README](../Detail-Teknis-dan-Penggunaan.md#gunakan-transaksi-aplikasi-sebagai-histori)
+Gunakan catatan transaksi asli pada database operasional. Cek tiga bulan WIB terakhir yang sudah tutup melalui Rekap dan `php artisan forecast:history-window`. Pastikan `data_kind` bernilai `actual` sebelum memakai hasil untuk operasional. Histori lama bisa memakai batch CSV aktual tervalidasi jika diperlukan. [Langkah operasional di panduan teknis](../Detail-Teknis-dan-Penggunaan.md#gunakan-transaksi-aplikasi-sebagai-histori)
 
 ### Menjalankan dan memeriksa kedua alur
 
@@ -80,7 +80,9 @@ Pada implementasi gabungan, diskon memengaruhi agregat bulan dari transaksi oper
 
 ## Revisi unggah histori CSV dan XLSX
 
-Revisi tersedia untuk review pada `feat/unggah-histori-forecasting`. Owner mengunggah file, memeriksa pratinjau, memilih sumber setiap bulan, dan mengonfirmasi cakupan sebelum menyimpan. Migrasi `000013` menambahkan jenis sumber unggahan pada metadata histori. File yang dipilih digunakan untuk histori Forecasting, sedangkan Pemasukan dan Rekap memakai pencatatan transaksi aplikasi.
+Revisi dari `feat/unggah-histori-forecasting` diselaraskan ke `feat/slice-11-data-historis` dan `feat/slice-12-forecasting-backend` untuk review. Slice 11 menangani file, pratinjau, dan pemilihan sumber. Slice 12 memakai histori terpilih untuk grafik, model, dan evaluasi. [Rincian histori Slice 11](Catatan-Pengerjaan-Slice-11.md#revisi-unggah-histori-csv-dan-xlsx)
+
+Halaman Owner menampilkan sumber sebagai **Impor file** atau **Transaksi aplikasi**. Status histori tampil di area grafik dan validasi tampil dekat input. Model membaca tiga bulan lengkap WIB dan memprediksi satu bulan berikutnya. Pembaruan manual dan scheduler memakai pilihan sumber yang sama.
 
 - Rekonsiliasi file Juli–Oktober 2026 mempertahankan **1.783 transaksi**, **2.085 item**, dan **Rp35.273.000**. CSV dan XLSX yang memuat isi yang sama memakai satu identitas batch.
 - Suite Laravel lulus **85 tes dan 1.222 asersi** pada MySQL 8.4.3. Cakupan meliputi validasi file, batas WIB, akses Owner, pratinjau, konflik sumber, kompatibilitas histori lama, dan data yang dipakai model.

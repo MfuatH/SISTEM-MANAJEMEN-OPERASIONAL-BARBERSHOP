@@ -34,8 +34,8 @@ Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop 
 | 08 | Diskon katalog layanan dan produk | Selesai dan terintegrasi di `main`. [Catatan Slice 08](pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md) |
 | 09 | Rekap keuangan dan Excel | Selesai |
 | 10 | Dashboard Owner | Selesai |
-| 11 | Histori dan unggah file Forecasting | Selesai |
-| 12 | Model, grafik, dan pembaruan Forecasting | Selesai dan terintegrasi |
+| 11 | Histori dan unggah file Forecasting | Revisi CSV/XLSX tersedia untuk review pada branch Slice 11 |
+| 12 | Model, grafik, dan pembaruan Forecasting | Revisi integrasi file tersedia untuk review pada branch Slice 12 |
 
 ---
 
@@ -172,6 +172,8 @@ python -m venv .venv
 ```
 
 #### Unggah histori melalui file
+
+Untuk menguji revisi, gunakan `feat/slice-12-forecasting-backend` dan terapkan migrasi `000013` dengan `php artisan migrate` pada database lokal.
 
 1. Masuk sebagai Owner dan buka **Forecasting → Unggah histori**. Gunakan [contoh CSV Juli–Oktober 2026](contoh/histori-pemasukan-juli-oktober-2026.csv) atau file sendiri dengan header yang sama. Tombol **Unduh contoh CSV** juga tersedia pada halaman.
 2. Pilih CSV UTF-8 dengan pemisah koma atau XLSX dengan data pada lembar pertama. Gunakan satu baris per item, satu ID yang konsisten untuk setiap transaksi, dan nomor item unik pada transaksi tersebut. Waktu mengikuti WIB dalam format `YYYY-MM-DD HH:MM:SS`. Nama pelanggan boleh kosong. Jenis item adalah `service` atau `product`. Gunakan angka rupiah utuh dan nilai yang sudah dihitung pada kolom nominal. Batas unggahan adalah 5 MB dan 20.000 item.

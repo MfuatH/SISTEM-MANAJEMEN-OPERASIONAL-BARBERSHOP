@@ -38,8 +38,8 @@ QMP mencantumkan Andik Ari Mulyono sebagai penerima hasil. Kolom penerimaan akhi
 | 08 | Diskon persen per layanan dan produk. | Selesai diuji dan telah digabungkan ke `main`. Harga, histori, laporan, dan input Forecasting direkonsiliasi dengan selisih Rp0 pada data pembanding. [Status dev](Status-Dev.md) [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md) |
 | 09 | Rekap lintas periode. | Selesai dan di-merge. Rekap dan XLSX menampilkan ringkasan periode, termasuk hasil bersih tercatat, serta rincian sesuai filter. [Catatan Slice 09](Catatan-Pengerjaan-Slice-09.md) |
 | 10 | Home bulanan. | Selesai dan di-merge. Kartu pemasukan, pengeluaran, hasil bersih, dan grafik harian WIB membaca sumber yang sama dengan Rekap. [Catatan Slice 10](Catatan-Pengerjaan-Slice-10.md) |
-| 11 | Histori contoh dan kontrak Forecasting v1. | Selesai diuji. Impor CSV privat, satu sumber per bulan, dan rekonsiliasi pada MySQL 8.4. [Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md) |
-| 12 | Regresi Linier, snapshot hasil, MAE, endpoint Owner, unggah histori CSV/XLSX, pembaruan otomatis bulanan, dan tombol refresh. | Selesai diuji. Uji contoh membuktikan alur tiga bulan historis ke satu prediksi. Tampilan dari tim frontend sudah terintegrasi di `main`. [Catatan Slice 12](Catatan-Pengerjaan-Slice-12.md) |
+| 11 | Histori Forecasting, unggah CSV/XLSX, dan pemilihan sumber. | Versi dasar masuk ke `main`. Revisi unggah, pratinjau, dan rekonsiliasi sudah diuji pada branch Slice 11. [Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md) |
+| 12 | Regresi Linier, halaman Forecasting Owner, evaluasi, serta pembaruan manual dan terjadwal. | Versi dasar masuk ke `main`. Branch Slice 12 memuat dan telah menguji pemakaian histori unggahan untuk tiga bulan input dan satu prediksi. [Catatan Slice 12](Catatan-Pengerjaan-Slice-12.md) |
 
 ERD, kamus data, integritas, indeks, dan urutan migrasi dijabarkan di [Desain Database MySQL](Desain-Database-MySQL-Barbershop.md). Gunakan `DECIMAL` untuk rupiah dan aritmetika presisi eksak di backend. [MySQL DECIMAL](https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html)
 
