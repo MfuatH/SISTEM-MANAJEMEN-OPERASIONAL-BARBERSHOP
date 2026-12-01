@@ -2,7 +2,7 @@ name: Uji image Railway
 
 on:
   push:
-    branches: ['chore/deploy-railway-free']
+    branches: ['chore/deploy-railway']
   pull_request:
     paths:
       - 'Dockerfile'
@@ -24,6 +24,21 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_URL: https://example.up.railway.app
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: barbershop-db
+      DB_PORT: '3306'
+      DB_DATABASE: barbershop_test
+      DB_USERNAME: barbershop
+      SESSION_DRIVER: database
+      SESSION_SECURE_COOKIE: 'true'
+      CACHE_STORE: database
+      FORECAST_ENABLED: 'true'
+      FORECAST_SNAPSHOT_STORE: database
     steps:
       - uses: actions/checkout@v6
       - name: Build image produksi
@@ -33,36 +48,44 @@ jobs:
         run: |
           set -euo pipefail
           trap 'docker logs barbershop-web 2>&1 || true; docker logs barbershop-db 2>&1 || true' ERR
+          umask 077
+          APP_KEY="base64:$(openssl rand -base64 32)"
+          DB_PASSWORD="$(openssl rand -hex 24)"
+          MYSQL_ROOT_PASSWORD="$(openssl rand -hex 24)"
+          FORECAST_SCHEDULE_TOKEN="$(openssl rand -hex 32)"
+          printf '::add-mask::%s\n' "$APP_KEY" "$DB_PASSWORD" "$MYSQL_ROOT_PASSWORD" "$FORECAST_SCHEDULE_TOKEN"
+
+          env_file="$RUNNER_TEMP/barbershop-ci.env"
+          for name in APP_ENV APP_DEBUG APP_URL APP_KEY LOG_CHANNEL \
+              DB_CONNECTION DB_HOST DB_PORT DB_DATABASE DB_USERNAME DB_PASSWORD \
+              SESSION_DRIVER SESSION_SECURE_COOKIE CACHE_STORE \
+              FORECAST_ENABLED FORECAST_SNAPSHOT_STORE FORECAST_SCHEDULE_TOKEN; do
+            printf '%s=%s\n' "$name" "${!name}"
+          done > "$env_file"
+
           docker network create barbershop-ci
           docker run -d --name barbershop-db --network barbershop-ci --memory 512m \
-            -e MYSQL_ROOT_PASSWORD=railway-ci-root -e MYSQL_DATABASE=barbershop_test \
-            -e MYSQL_USER=barbershop -e MYSQL_PASSWORD=railway-ci-app mysql:8.4 \
+            -e MYSQL_ROOT_PASSWORD="$MYSQL_ROOT_PASSWORD" -e MYSQL_DATABASE="$DB_DATABASE" \
+            -e MYSQL_USER="$DB_USERNAME" -e MYSQL_PASSWORD="$DB_PASSWORD" mysql:8.4 \
             --innodb-buffer-pool-size=64M --performance-schema=OFF
           for attempt in {1..45}; do
-            if docker exec barbershop-db mysql -h 127.0.0.1 -ubarbershop -prailway-ci-app barbershop_test -e 'SELECT 1' >/dev/null 2>&1; then
+            if docker exec -e MYSQL_PWD="$DB_PASSWORD" barbershop-db \
+                mysql -h 127.0.0.1 -u "$DB_USERNAME" "$DB_DATABASE" -e 'SELECT 1' >/dev/null 2>&1; then
               break
             fi
             test "$attempt" -lt 45
             sleep 2
           done
 
-          token="$(openssl rand -hex 32)"
-          key="base64:$(openssl rand -base64 32)"
           docker run -d --name barbershop-web --network barbershop-ci --memory 512m \
-            -p 127.0.0.1:18080:8080 \
-            -e APP_ENV=production -e APP_DEBUG=false -e APP_KEY="$key" \
-            -e APP_URL=https://example.up.railway.app -e SESSION_SECURE_COOKIE=true \
-            -e DB_CONNECTION=mysql -e DB_HOST=barbershop-db -e DB_PORT=3306 -e DB_DATABASE=barbershop_test \
-            -e DB_USERNAME=barbershop -e DB_PASSWORD=railway-ci-app \
-            -e SESSION_DRIVER=database -e CACHE_STORE=database -e FORECAST_SCHEDULE_TOKEN="$token" \
-            barbershop-railway:ci
+            -p 127.0.0.1:18080:8080 --env-file "$env_file" barbershop-railway:ci
           docker exec barbershop-web php artisan migrate --force
           curl --fail --retry 5 --retry-connrefused http://127.0.0.1:18080/up
           curl --fail -sS -H 'X-Forwarded-Proto: https' http://127.0.0.1:18080/owner/login > /tmp/owner-login.html
           grep -qF 'action="https://' /tmp/owner-login.html
           test "$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
             http://127.0.0.1:18080/api/forecasting/scheduled-refresh)" = 401
-          curl --fail -sS -X POST -H "Authorization: Bearer $token" \
+          curl --fail -sS -X POST -H "Authorization: Bearer $FORECAST_SCHEDULE_TOKEN" \
             http://127.0.0.1:18080/api/forecasting/scheduled-refresh \
             | grep -F '"status":"insufficient_data"'
 

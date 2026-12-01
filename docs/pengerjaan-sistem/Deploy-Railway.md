@@ -12,7 +12,7 @@ Railway menjalankan Laravel, tampilan Blade, dan Python dalam satu layanan web. 
 
 ## 2. Deploy Laravel
 
-1. Hubungkan repositori ke layanan web Railway. Pilih branch `chore/deploy-railway-free` untuk deploy awal. Setelah branch ini masuk ke `main`, proyek dapat diarahkan ke `main` untuk rilis berikutnya. Direktori sumber adalah root repositori. Railway mendeteksi `Dockerfile`.
+1. Hubungkan repositori ke layanan web Railway. Pilih branch `chore/deploy-railway` untuk deploy awal. Setelah branch ini masuk ke `main`, proyek dapat diarahkan ke `main` untuk rilis berikutnya. Direktori sumber adalah root repositori. Railway mendeteksi `Dockerfile`.
 2. Pada layanan web, aktifkan domain bawaan Railway. Gunakan URL `https://...up.railway.app` sebagai `APP_URL`.
 3. Masukkan variabel berikut pada **Variables** layanan web. Contoh referensi mengasumsikan layanan database bernama `MySQL`. Sesuaikan nama jika berbeda. Gunakan akun database aplikasi dari template atau akun terpisah yang berwenang menjalankan migrasi.
 
@@ -56,6 +56,8 @@ Railway menjalankan Laravel, tampilan Blade, dan Python dalam satu layanan web. 
 [Dockerfile Railway](https://docs.railway.com/builds/dockerfiles) · [Pre-deploy](https://docs.railway.com/deployments/pre-deploy-command) · [Healthcheck](https://docs.railway.com/deployments/healthchecks) · [Railway SSH](https://docs.railway.com/cli/ssh)
 
 ## 3. Uji demo dan Forecasting
+
+Workflow **Uji image Railway** menyiapkan environment khusus pengujian dan membuat `APP_KEY`, sandi MySQL, serta token Forecasting sementara untuk setiap run. Kontainer web membaca file environment sementara dari runner. Variabel dan kredensial layanan Railway tetap diatur melalui tab **Variables** pada tahap 2.
 
 1. Buka beranda serta login Owner melalui domain Railway. Uji katalog, pencatatan Kapster, dan Rekap dengan data contoh.
 2. Buka **Forecasting → Unggah histori**. Gunakan CSV atau XLSX dengan tiga bulan WIB yang sudah selesai, tinjau pratinjau, konfirmasi sumber per bulan, lalu klik **Perbarui prediksi**. Contoh Juli–Oktober di repositori cocok untuk memeriksa periode historis. Untuk target Desember 2026, gunakan file yang mencakup September–November.
