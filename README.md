@@ -17,9 +17,19 @@ Aplikasi web untuk memusatkan pencatatan layanan, penjualan produk, pengeluaran,
 
 ## Teknologi yang digunakan
 
-- PHP 8.5, Laravel 13, dan MySQL 8.4 LTS
-- Blade dan JavaScript untuk halaman web
-- Python 3.14 dan scikit-learn untuk Regresi Linier
+| Bagian | Teknologi dan versi acuan | Penggunaan |
+| --- | --- | --- |
+| Backend web | PHP **8.5.12**, Laravel **13.42.0** | Menangani rute, autentikasi Owner, sesi Kapster, dan pencatatan transaksi. |
+| Basis data | MySQL **8.4.3 LTS** | Menyimpan katalog, transaksi, pembukuan, dan histori Forecasting. |
+| Tampilan web | Laravel Blade, JavaScript | Menampilkan halaman Kapster dan Owner, form, serta grafik interaktif. |
+| Pengembangan aset | Node.js **24.11.1**, Vite **8.3.8**, Tailwind CSS **4.3.5** | Menjalankan server aset dan memproses CSS serta JavaScript saat pengembangan. |
+| Impor dan ekspor | OpenSpout **5.14.0**, pembaca CSV bawaan PHP | Membaca histori CSV/XLSX dan menulis laporan XLSX. |
+| Perhitungan rupiah | Brick Math **1.0.0** | Menghitung diskon, nominal transaksi, dan total laporan dengan presisi eksak. |
+| Forecasting | Python **3.14.0**, scikit-learn **1.9.0** | Memproses tiga bulan histori untuk memprediksi pemasukan satu bulan berikutnya dengan Regresi Linier. |
+| Pengujian | PHPUnit **12.5.44** | Menjalankan tes fitur Laravel pada database pengujian terpisah. |
+| Setup lokal | Laragon **8.8.0**, Composer **2.10.3** | Menyediakan lingkungan PHP dan MySQL di Windows serta memasang dependensi Laravel. |
+
+[Versi paket PHP](composer.lock) · [Versi paket frontend](package-lock.json) · [Dependensi Forecasting](forecasting/requirements.txt) · [Panduan teknis](docs/Detail-Teknis-dan-Penggunaan.md#stack-teknis)
 
 ---
 
