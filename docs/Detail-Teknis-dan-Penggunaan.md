@@ -34,14 +34,14 @@ Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop 
 | 08 | Diskon katalog layanan dan produk | Selesai dan terintegrasi di `main`. [Catatan Slice 08](pengerjaan-sistem/Catatan-Pengerjaan-Slice-08.md) |
 | 09 | Rekap keuangan dan Excel | Selesai |
 | 10 | Dashboard Owner | Selesai |
-| 11 | Histori dan unggah file Forecasting | Unggah CSV/XLSX tersedia pada branch gabungan diskon. |
-| 12 | Model, grafik, dan pembaruan Forecasting | Terintegrasi dengan histori unggahan pada branch gabungan diskon. |
+| 11 | Histori dan unggah file Forecasting | Tersedia di `main` dengan pemilihan sumber histori per bulan. |
+| 12 | Model, grafik, dan pembaruan Forecasting | Tersedia di `main` dengan histori dari unggahan atau transaksi aplikasi. |
 
 ---
 
 ## Status backend dan kesiapan frontend
 
-Gunakan `feat/implementasi-backend-frontend-update-diskon` untuk menguji aplikasi gabungan dengan diskon katalog dan unggah histori Forecasting. Versi dasar aplikasi gabungan tersedia di `main`. [Status integrasi dan skenario uji](pengerjaan-sistem/Status-Dev.md) · [Kesiapan tiap halaman](pengerjaan-sistem/Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
+Gunakan `main` untuk menjalankan aplikasi gabungan dengan diskon katalog dan unggah histori Forecasting. [Status integrasi dan skenario uji](pengerjaan-sistem/Status-Dev.md) · [Kesiapan tiap halaman](pengerjaan-sistem/Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
 
 ---
 
@@ -173,7 +173,7 @@ python -m venv .venv
 
 #### Unggah histori melalui file
 
-Untuk menguji fitur di aplikasi gabungan, gunakan `feat/implementasi-backend-frontend-update-diskon` dan terapkan migrasi `000013` dengan `php artisan migrate` pada database lokal.
+Setelah mengambil `main` terbaru, jalankan `php artisan migrate` pada database lokal untuk menerapkan migrasi `000013`.
 
 1. Masuk sebagai Owner dan buka **Forecasting → Unggah histori**. Gunakan [contoh CSV Juli–Oktober 2026](contoh/histori-pemasukan-juli-oktober-2026.csv) atau file sendiri dengan header yang sama. Tombol **Unduh contoh CSV** juga tersedia pada halaman.
 2. Pilih CSV UTF-8 dengan pemisah koma atau XLSX dengan data pada lembar pertama. Gunakan satu baris per item, satu ID yang konsisten untuk setiap transaksi, dan nomor item unik pada transaksi tersebut. Waktu mengikuti WIB dalam format `YYYY-MM-DD HH:MM:SS`. Nama pelanggan boleh kosong. Jenis item adalah `service` atau `product`. Gunakan angka rupiah utuh dan nilai yang sudah dihitung pada kolom nominal. Batas unggahan adalah 5 MB dan 20.000 item.

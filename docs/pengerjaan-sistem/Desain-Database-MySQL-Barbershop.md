@@ -185,17 +185,17 @@ Bulan target memakai tiga bulan kalender WIB berurutan yang berakhir sebelum tar
 
 ### Tabel `historical_imports`
 
-**Isi dan fungsi.** Satu batch mencatat identitas paket dan versi validasi. Satu Owner dapat dirujuk banyak batch melalui opsi audit perintah.
+**Isi dan fungsi.** Satu batch mencatat identitas unggahan atau paket arsip dan versi validasi. Satu Owner dapat dirujuk banyak batch.
 
 | Kolom | Tipe MySQL | Kunci dan kegunaan |
 | --- | --- | --- |
 | `id` | `ID` | PK. |
-| `dataset_version` | `VARCHAR(80)` | Versi dataset dari manifest. |
+| `dataset_version` | `VARCHAR(80)` | Versi dari manifest untuk paket arsip atau identitas versi yang dibentuk sistem saat unggah. |
 | `data_kind` | `VARCHAR(24)` | `uploaded` untuk unggahan. Nilai paket lama tetap dibaca. |
-| `manifest_sha256` | `CHAR(64)` | SHA-256 manifest. Bagian dari UQ identitas batch. |
-| `mapping_version` | `VARCHAR(40)` | Versi format `csv-v1`. UQ bersama `manifest_sha256`. |
+| `manifest_sha256` | `CHAR(64)` | SHA-256 manifest paket atau sidik jari isi unggahan. Bagian dari UQ identitas batch. |
+| `mapping_version` | `VARCHAR(40)` | `csv-v1` untuk paket arsip atau `upload-v1` untuk unggah CSV/XLSX. UQ bersama `manifest_sha256`. |
 | `imported_at` | `DATETIME` | Waktu batch pertama kali disimpan dalam UTC. |
-| `imported_by` | `BIGINT UNSIGNED NULL` | FK ke `users.id` dan berindeks. Dapat diisi dengan Owner aktif melalui CLI. |
+| `imported_by` | `BIGINT UNSIGNED NULL` | FK ke `users.id` dan berindeks. Diisi dengan Owner aktif saat mengonfirmasi unggahan, atau melalui opsi audit CLI untuk paket arsip. |
 
 ### Tabel `historical_monthly_revenues`
 
@@ -207,7 +207,7 @@ Bulan target memakai tiga bulan kalender WIB berurutan yang berakhir sebelum tar
 | `month_start` | `DATE` | Hari pertama bulan WIB. Kolom kedua PK gabungan. |
 | `revenue` | `DECIMAL(30,0)` | Pemasukan kotor nonnegatif, divalidasi terhadap item. |
 | `transaction_count` | `INT UNSIGNED` | Jumlah ID transaksi berbeda. |
-| `is_complete` | `BOOLEAN` | Penanda kelengkapan kalender yang diklaim paket dan diperiksa terhadap cakupan tanggal. |
+| `is_complete` | `BOOLEAN` | Penanda kelengkapan bulan. Pada unggahan, Owner mengonfirmasi cakupan sebelum memilih bulan sebagai sumber. Pada paket arsip, cakupan diperiksa terhadap tanggal di manifest. |
 
 ### Tabel `forecast_month_sources`
 
@@ -247,7 +247,7 @@ Pemeriksaan repo menemukan tiga migrasi bawaan `0001_01_01_000000_create_users_t
 | 5 | 07 | Migrasi `0001_01_01_000009_create_expenses_table.php` membuat `expenses`. | Bergantung pada `users`. Sistem mengisi PK dan memakainya untuk referensi `EXP-{id}`. Rollback dibatasi pada tabel kosong. |
 | 6 | 11 | Migrasi `0001_01_01_000010_create_forecasting_history_tables.php` membuat `historical_imports`, `historical_monthly_revenues`, lalu `forecast_month_sources`. | Uji pada MySQL 8.4. Rollback melepas tabel sesuai urutan FK pada skema yang belum berisi histori atau pilihan sumber. |
 
-Slice 06, 09, dan 10 membaca sumber operasional yang sama. Migrasi `0001_01_01_000011_add_demo_import_to_income_transactions.php` pada Slice 12 menambahkan FK batch demo setelah migrasi tabel histori. Slice 12 menyimpan hasil prediksi sebagai snapshot privat. Migrasi diskon Slice 08 `0001_01_01_000012_add_catalog_discounts.php` berjalan setelah `000011` karena skema proyek sudah mencakup Slice 12. [Urutan perubahan diskon](#12-usulan-slice-08--diskon-katalog) Gunakan migrasi baru setiap kali mengubah fondasi yang sudah diterapkan. Uji penerapan dan rollback pada MySQL 8.4 di skema uji terpisah. Dalam rollback skema fitur, lepaskan tabel anak sebelum induknya. [Migrasi Laravel](https://laravel.com/docs/13.x/migrations)
+Slice 06, 09, dan 10 membaca sumber operasional yang sama. Migrasi `0001_01_01_000011_add_demo_import_to_income_transactions.php` pada Slice 12 menambahkan FK batch demo setelah migrasi tabel histori. Slice 12 menyimpan hasil prediksi sebagai snapshot privat. Migrasi diskon Slice 08 `0001_01_01_000012_add_catalog_discounts.php` berjalan setelah `000011` karena skema proyek sudah mencakup Slice 12. [Urutan perubahan diskon](#12-usulan-slice-08--diskon-katalog) Migrasi `0001_01_01_000013_allow_uploaded_forecast_history.php` berjalan setelah `000012` dan mengizinkan `data_kind` bernilai `uploaded`. Rollback ditolak ketika batch unggahan masih tersedia. Gunakan migrasi baru setiap kali mengubah fondasi yang sudah diterapkan. Uji penerapan dan rollback pada MySQL 8.4 di skema uji terpisah. Dalam rollback skema fitur, lepaskan tabel anak sebelum induknya. [Migrasi Laravel](https://laravel.com/docs/13.x/migrations)
 
 ---
 

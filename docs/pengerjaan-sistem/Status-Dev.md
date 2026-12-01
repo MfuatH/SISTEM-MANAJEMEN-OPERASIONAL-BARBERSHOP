@@ -2,7 +2,7 @@
 
 **Cakupan** Integrasi backend, frontend, diskon katalog Slice 08, dan unggah histori Forecasting Slice 11–12.
 
-**Status** Versi dasar tersedia di `main`. Unggah histori Forecasting CSV/XLSX tersedia di `feat/implementasi-backend-frontend-update-diskon` untuk uji aplikasi gabungan. [Catatan revisi](Catatan-Pengerjaan-Slice-12.md#revisi-unggah-histori-csv-dan-xlsx)
+**Status** Aplikasi gabungan tersedia di `main` dengan diskon katalog dan unggah histori Forecasting CSV/XLSX. [Catatan revisi](Catatan-Pengerjaan-Slice-12.md#revisi-unggah-histori-csv-dan-xlsx)
 
 ---
 
@@ -15,7 +15,7 @@
 | [Snapshot UI Forecasting `3ed4046`](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/commit/3ed40469eb179d241ff70c337a0b729a531a84a2) | Acuan Blade, tema, sidebar, dan tampilan Forecasting terkini. |
 | [Implementasi diskon `f0e40eb`](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/commit/f0e40eb2c556b7ed27d8bd2a257b54cf543cd903) | Integrasi backend, frontend, dan diskon sebelum digabungkan ke `main`. |
 
-| Bagian | Status di branch gabungan |
+| Bagian | Status di `main` |
 | --- | --- |
 | Owner · Katalog layanan dan produk | Tambah, ubah, dan hapus diskon persen dari pop-up Pemasukan. Kolom harga menampilkan harga akhir dan rincian potongan. |
 | Kapster · Layanan dan Produk | Harga efektif berasal dari server. Pratinjau menampilkan nominal setelah diskon serta total sesuai jumlah. |
@@ -26,7 +26,7 @@
 
 ## Verifikasi
 
-- **PHP 8.5.12, Laravel 13.42.0, dan MySQL 8.4.3 LTS.** Suite lengkap lulus **79 tes dan 1.148 asersi**. Database uji memakai instance MySQL terpisah.
+- **PHP 8.5.12, Laravel 13.42.0, dan MySQL 8.4.3 LTS.** Suite lengkap dengan unggah histori lulus **85 tes dan 1.222 asersi**. Database uji memakai instance MySQL terpisah.
 - Migrasi `000012` diuji pada skema kosong dan skema dengan histori layanan serta produk. Nilai lama tetap terbaca. Prosedur rollback memeriksa data diskon sebelum melepas kolom.
 - Pratinjau JavaScript di kedua form dan nilai yang dikirim ke server diuji. Data pembanding menghasilkan **Rp78.200 pemasukan** dan **Rp58.200 hasil bersih**.
 - File layout, CSS, aset, sidebar, dan halaman Forecasting terverifikasi sama dengan frontend sumber. Perubahan Blade Slice 08 terbatas pada katalog dan form pencatatan Kapster.
@@ -35,11 +35,11 @@
 
 ## Cara uji lokal
 
-1. Ambil versi terbaru branch gabungan diskon. Gunakan database lokal untuk pengembangan dan ikuti [setup aplikasi](../Detail-Teknis-dan-Penggunaan.md#menjalankan-aplikasi-untuk-pengembangan).
+1. Ambil versi terbaru `main`. Gunakan database lokal untuk pengembangan dan ikuti [setup aplikasi](../Detail-Teknis-dan-Penggunaan.md#menjalankan-aplikasi-untuk-pengembangan).
 
    ```powershell
-   git switch feat/implementasi-backend-frontend-update-diskon
-   git pull --ff-only origin feat/implementasi-backend-frontend-update-diskon
+   git switch main
+   git pull --ff-only origin main
    php artisan db:show
    php artisan migrate
    php artisan migrate:status
@@ -57,6 +57,6 @@ Setelah review manual, tambahkan temuannya pada [Catatan Pengerjaan Slice 08](Ca
 
 ## Review revisi Forecasting
 
-Setelah migrasi `000013`, buka **Forecasting → Unggah histori** untuk memeriksa pratinjau file, pemilihan sumber per bulan, dan proyeksi. `feat/slice-11-data-historis` menjadi acuan histori dan `feat/slice-12-forecasting` menjadi acuan Slice 12. Regresi aplikasi gabungan dengan unggah histori pada MySQL 8.4.3 lulus **85 tes dan 1.222 asersi**.
+Setelah migrasi `000013`, buka **Forecasting → Unggah histori** untuk memeriksa pratinjau file, pemilihan sumber per bulan, dan proyeksi. `feat/slice-11-data-historis` menjadi acuan histori dan `feat/slice-12-forecasting` menjadi acuan Slice 12.
 
 [Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md#revisi-unggah-histori-csv-dan-xlsx) · [Catatan Slice 12](Catatan-Pengerjaan-Slice-12.md#revisi-unggah-histori-csv-dan-xlsx)

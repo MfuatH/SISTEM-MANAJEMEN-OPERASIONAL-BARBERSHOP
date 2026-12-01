@@ -1,6 +1,6 @@
 # Catatan Pengerjaan Slice 11 — Data Histori Forecasting
 
-**Status** Histori dasar masuk ke `main` melalui PR #17. Revisi unggah CSV/XLSX telah diuji dan tersedia untuk review pada `feat/slice-11-data-historis`. [PR #17](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/pull/17)
+**Status** Histori dasar masuk ke `main` melalui PR #17. Unggah CSV/XLSX, pratinjau, dan pemilihan sumber bulanan juga tersedia di `main`. [PR #17](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/pull/17)
 
 **Fondasi** Berangkat dari `main` commit `900a769`. Lingkungan uji memakai PHP 8.5.12, Laravel 13.42.0, MySQL 8.4.3 LTS, dan Python 3.14.0. [Branch Slice 11](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/slice-11-data-historis)
 
@@ -48,7 +48,7 @@ Paket arsip `csv-v1` memakai UTF-8, koma, dan header sesuai urutan tabel. Impor 
 
 ## Cara meninjau
 
-- Ambil branch Slice 11 terbaru dan jalankan `php artisan migrate`. Buka Forecasting sebagai Owner, lalu unggah [contoh CSV](../contoh/histori-pemasukan-juli-oktober-2026.csv). Bandingkan hasil pratinjau dengan total bulanan di bawah. Konfirmasi bulan yang akan dipakai dan simpan.
+- Ambil `main` terbaru dan jalankan `php artisan migrate`. Buka Forecasting sebagai Owner, lalu unggah [contoh CSV](../contoh/histori-pemasukan-juli-oktober-2026.csv). Bandingkan hasil pratinjau dengan total bulanan di bawah. Konfirmasi bulan yang akan dipakai dan simpan.
 - Periksa sumber dan nominal melalui `php artisan forecast:history-window YYYY-MM`. Jika diperlukan, pilih bulan tertutup dengan `php artisan forecast:month-source YYYY-MM application` atau `php artisan forecast:month-source YYYY-MM import --import-id=ID`.
 - Untuk skema pengujian yang terpisah, tambahkan `--env=testing` pada perintah Artisan.
 

@@ -1,6 +1,6 @@
 # Catatan Pengerjaan Slice 12 — Forecasting Owner
 
-**Status** Versi dasar Forecasting dan tampilan sudah terintegrasi di `main`. Revisi unggah histori telah diuji dan tersedia di branch acuan `feat/slice-12-forecasting` serta branch gabungan diskon. [Branch Slice 12](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/slice-12-forecasting) · [Status integrasi](Status-Dev.md)
+**Status** Forecasting di `main` mencakup unggah histori CSV/XLSX, grafik bulanan, evaluasi jika histori mencukupi, serta pembaruan manual dan terjadwal. [Branch Slice 12](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/slice-12-forecasting) · [Status integrasi](Status-Dev.md)
 
 **Fondasi** Versi awal Slice 12 memakai histori Slice 11 pada komit `877891b`. Revisi menyatukan unggahan dan histori Slice 11 dengan Forecasting Owner yang sudah berjalan. Dependensi yang diuji adalah PHP 8.5.12, Laravel 13.42.0, MySQL 8.4.3 LTS, Python 3.14.0, dan scikit-learn 1.9.0. [Dependensi Python](../../forecasting/requirements.txt)
 
@@ -80,7 +80,7 @@ Pada implementasi gabungan, diskon memengaruhi agregat bulan dari transaksi oper
 
 ## Revisi unggah histori CSV dan XLSX
 
-Revisi dari `feat/unggah-histori-forecasting` tersedia di `feat/slice-11-data-historis` dan `feat/slice-12-forecasting`. Revisi ini juga sudah digabung ke `feat/implementasi-backend-frontend-update-diskon` untuk uji aplikasi gabungan. Slice 11 menangani file, pratinjau, dan pemilihan sumber. Slice 12 memakai histori terpilih untuk grafik, model, dan evaluasi. [Rincian histori Slice 11](Catatan-Pengerjaan-Slice-11.md#revisi-unggah-histori-csv-dan-xlsx)
+Revisi unggah histori pada commit `1bc19d0` diuji bersama katalog diskon dan tampilan Owner di `feat/implementasi-backend-frontend` sebelum masuk ke `main`. Slice 11 menangani file, pratinjau, dan pemilihan sumber. Slice 12 memakai histori terpilih untuk grafik, model, dan evaluasi. [Rincian histori Slice 11](Catatan-Pengerjaan-Slice-11.md#revisi-unggah-histori-csv-dan-xlsx)
 
 Halaman Owner menampilkan sumber sebagai **Impor file** atau **Transaksi aplikasi**. Status histori tampil di area grafik dan validasi tampil dekat input. Model membaca tiga bulan lengkap WIB dan memprediksi satu bulan berikutnya. Pembaruan manual dan scheduler memakai pilihan sumber yang sama.
 
