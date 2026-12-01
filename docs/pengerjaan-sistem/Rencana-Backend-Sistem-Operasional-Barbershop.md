@@ -19,7 +19,7 @@ Sistem melayani satu lokasi. Stack yang disepakati adalah Laravel 13.x, PHP 8.5.
 | Diskon katalog | Masukan Owner setelah peragaan alur. Slice 08 memberi Owner pengelolaan diskon persen per layanan atau produk. Form Kapster memakai harga setelah diskon. Rencana koreksi transaksi yang semula bernomor 08 tetap dilewati. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md) |
 | Forecasting | Laravel menjalankan satu Regresi Linier Python secara internal. Tiga bulan lengkap WIB menghasilkan satu proyeksi pemasukan kotor, dengan histori dan performa evaluasi berlabel jelas. |
 
-QMP mencantumkan Andik Ari Mulyono sebagai penerima hasil. Kolom penerimaan akhir pada Charter masih terbuka. Manajer Proyek menyelaraskan pencatatan wewenang serta kriteria QMP yang terdampak perubahan alur sebelum penerimaan akhir. [Acuan tugas kuliah](../tugas-kuliah/README.md)
+QMP mencantumkan Andik Ari Mulyono sebagai penerima hasil. Kolom penerimaan akhir pada Charter masih terbuka. Manajer Proyek menyelaraskan pencatatan wewenang serta kriteria QMP yang terdampak perubahan alur sebelum penerimaan akhir.
 
 ---
 
@@ -38,8 +38,8 @@ QMP mencantumkan Andik Ari Mulyono sebagai penerima hasil. Kolom penerimaan akhi
 | 08 | Diskon persen per layanan dan produk. | Selesai diuji dan telah digabungkan ke `main`. Harga, histori, laporan, dan input Forecasting direkonsiliasi dengan selisih Rp0 pada data pembanding. [Status dev](Status-Dev.md) [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md) |
 | 09 | Rekap lintas periode. | Selesai dan di-merge. Rekap dan XLSX menampilkan ringkasan periode, termasuk hasil bersih tercatat, serta rincian sesuai filter. [Catatan Slice 09](Catatan-Pengerjaan-Slice-09.md) |
 | 10 | Home bulanan. | Selesai dan di-merge. Kartu pemasukan, pengeluaran, hasil bersih, dan grafik harian WIB membaca sumber yang sama dengan Rekap. [Catatan Slice 10](Catatan-Pengerjaan-Slice-10.md) |
-| 11 | Histori sintetis dan kontrak Forecasting v1. | Selesai diuji. Impor CSV privat, satu sumber per bulan, dan rekonsiliasi pada MySQL 8.4. [Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md) |
-| 12 | Regresi Linier, snapshot hasil, MAE, endpoint Owner, impor demo Pemasukan, pembaruan otomatis bulanan, dan tombol refresh. | Selesai diuji. Uji sintetis membuktikan alur tiga bulan historis ke satu prediksi. Tampilan dari tim frontend sudah terintegrasi di `main`. [Catatan Slice 12](Catatan-Pengerjaan-Slice-12.md) |
+| 11 | Histori Forecasting, unggah CSV/XLSX, dan pemilihan sumber. | Unggah, pratinjau, rekonsiliasi, dan pemilihan sumber histori tersedia di `main`. [Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md) |
+| 12 | Regresi Linier, halaman Forecasting Owner, evaluasi, serta pembaruan manual dan terjadwal. | `main` memakai tiga bulan histori dari sumber terpilih untuk memprediksi satu bulan berikutnya. [Catatan Slice 12](Catatan-Pengerjaan-Slice-12.md) |
 
 ERD, kamus data, integritas, indeks, dan urutan migrasi dijabarkan di [Desain Database MySQL](Desain-Database-MySQL-Barbershop.md). Gunakan `DECIMAL` untuk rupiah dan aritmetika presisi eksak di backend. [MySQL DECIMAL](https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html)
 
@@ -59,11 +59,11 @@ Tahap 1–8 memakai rute backend dari Slice 00–10. Tahap 9 memakai kontrak dan
 | 6. Pengembangan Halaman Pemasukan | **Siap integrasi.** Slice 06 menyediakan `GET /owner/pemasukan` dan `GET /owner/pemasukan/ekspor` dengan parameter pencarian `q`. | Buat tabel satu baris per layanan atau penjualan produk, tampilan periode bulan berjalan WIB, pencarian, total hasil, paginasi, dan tombol ekspor Excel yang memakai pencarian yang sama. Tombol katalog layanan dan produk di Pemasukan membuka pop-up. [Catatan Slice 06](Catatan-Pengerjaan-Slice-06.md#kesiapan-frontend) · [Penempatan katalog](Catatan-Pengerjaan-Slice-10.md#kesiapan-frontend) |
 | 7. Pengembangan Halaman Pengeluaran | **Siap integrasi.** Tersedia `GET /owner/pengeluaran`, `GET /owner/pengeluaran/tambah`, `POST /owner/pengeluaran` dan `GET /owner/pengeluaran/ekspor`. | Buat form tanggal, deskripsi, dan jumlah, lalu tampilkan referensi yang dibuat sistem. Buat tabel, pencarian, total, dan paginasi bulan berjalan WIB. Gunakan pencarian `q` yang sama untuk daftar dan ekspor. [Catatan Slice 07](Catatan-Pengerjaan-Slice-07.md#kesiapan-frontend) |
 | 8. Pengembangan Halaman Rekap | **Siap integrasi.** Tersedia `GET /owner/rekap` dan `GET /owner/rekap/ekspor` dengan parameter `month`, `type`, dan `q`. | Buat tabel lintas periode, filter bulan dan jenis, pencarian, serta ringkasan pemasukan, pengeluaran, dan hasil bersih tercatat. Tampilkan total pendapatan kotor dan bersih di bawah tabel saat **Semua jenis** dipilih. Gunakan filter yang sama saat menautkan Excel. [Catatan Slice 09](Catatan-Pengerjaan-Slice-09.md#kesiapan-frontend) |
-| 9. Pengembangan Halaman Forecasting | **Terintegrasi di `main`.** Owner aktif membuka `GET /owner/forecasting` dan `GET /owner/forecasting/data`. | Gunakan halaman acuan untuk tiga historis, satu prediksi, pilihan grafik Batang atau Garis, tabel nominal, MAE, label sumber, waktu refresh, tombol Perbarui prediksi, dan enam status. Pembaruan tampilan berasal dari `feature/ui-forecasting`. [Kontrak v1](../../forecasting/contract/v1/README.md) · [Handoff Forecasting](Catatan-Pengerjaan-Slice-12.md#handoff-frontend) |
+| 9. Pengembangan Halaman Forecasting | **Terintegrasi di `main`.** Owner aktif membuka `GET /owner/forecasting` dan `GET /owner/forecasting/data`. | Gunakan halaman acuan untuk tiga historis, satu prediksi, pilihan grafik Batang atau Garis, tabel nominal, MAE, label sumber, waktu refresh, tombol Perbarui prediksi, dan enam status. Form unggah memakai pratinjau dan konfirmasi sumber per bulan sebelum menyimpan. [Kontrak v1](../../forecasting/contract/v1/README.md) · [Handoff Forecasting](Catatan-Pengerjaan-Slice-12.md#handoff-frontend) |
 
 **Diskon Slice 08 di `main`.** Kedua katalog pada tahap 6 menampilkan harga awal, persen, dan harga akhir serta aksi hapus diskon. Pada tahap 3, form Kapster menampilkan harga akhir dan pesan saat harga berubah. Tahap 5, 8, dan 9 memakai nominal yang dicatat setelah diskon melalui sumber yang sama. [Rancangan Slice 08](Catatan-Pengerjaan-Slice-08.md)
 
-[Rangkuman di README](../../README.md#status-backend-dan-kesiapan-frontend) · [Desain database](Desain-Database-MySQL-Barbershop.md)
+[Rangkuman di README](../Detail-Teknis-dan-Penggunaan.md#status-backend-dan-kesiapan-frontend) · [Desain database](Desain-Database-MySQL-Barbershop.md)
 
 ---
 
@@ -99,7 +99,7 @@ Project Charter mencatat rencana awal delapan minggu. Tabel ini merangkum target
 
 ## 5. Persiapan tugas implementasi
 
-Ambil satu slice per branch. Periksa migrasi yang sudah ada dan gunakan migrasi baru untuk setiap perubahan skema. Catat keputusan yang memengaruhi tabel terkait, contoh masukan dan keluaran untuk frontend, serta bukti uji MySQL sebelum mengajukan PR ke `main`. Gunakan data fiktif dari desain database saat memeriksa rekap dan ekspor. [Alur kerja Git dan GitHub](../../README.md#alur-kerja-git-dan-github)
+Ambil satu slice per branch. Periksa migrasi yang sudah ada dan gunakan migrasi baru untuk setiap perubahan skema. Catat keputusan yang memengaruhi tabel terkait, contoh masukan dan keluaran untuk frontend, serta bukti uji MySQL sebelum mengajukan PR ke `main`. Gunakan data fiktif dari desain database saat memeriksa rekap dan ekspor. [Alur kerja Git dan GitHub](../Detail-Teknis-dan-Penggunaan.md#alur-kerja-git-dan-github)
 
 ---
 

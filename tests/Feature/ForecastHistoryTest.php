@@ -136,30 +136,19 @@ class ForecastHistoryTest extends TestCase
         $this->assertSame(['2026-08', '2026-10'], $history->window('2026-11')['missing_months']);
     }
 
-    public function test_demo_import_records_operational_items_and_reuses_the_same_batch(): void
+    public function test_existing_linked_transactions_remain_readable(): void
     {
-        $package = $this->package('demo-income');
-        $this->artisan('forecast:history-import', ['directory' => $package, '--activate' => true])->assertSuccessful();
-        $this->artisan('forecast:demo-import', ['directory' => $package])
-            ->expectsOutputToContain('Transaksi demo baru: 15')->assertSuccessful();
-        $this->artisan('forecast:demo-import', ['directory' => $package])
-            ->expectsOutputToContain('Transaksi demo baru: 0')->assertSuccessful();
-        $this->assertDatabaseCount('income_transactions', 15);
-        $this->assertDatabaseCount('income_entries', 16);
-        $this->assertDatabaseCount('income_product_sales', 1);
-        $this->assertDatabaseHas('income_transactions', [
-            'demo_import_id' => DB::table('historical_imports')->value('id'),
-            'barber_name' => 'Bayu (Demo)',
-            'recorded_at' => '2026-08-01 03:00:00',
-            'customer_name' => null,
-        ]);
+        $history = app(MonthlyRevenueHistory::class);
+        $batch = $history->import(HistoryPackage::fromDirectory($this->package('legacy')), true, null);
+        $this->recordTransaction('2026-08-01 03:00:00', withProduct: true);
+        DB::table('income_transactions')->update(['demo_import_id' => $batch]);
+        $history->selectSource('2026-08', 'application', null);
 
         $month = CarbonImmutable::parse('2026-08-01', 'Asia/Jakarta');
-        $this->assertSame('277000', (string) OwnerFinancialEntries::query($month)->sum('amount'));
-        $result = app(MonthlyRevenueHistory::class)->window('2026-10');
-        $this->assertSame('synthetic', $result['data_kind']);
-        $this->assertSame('application', $result['actual'][1]['source']);
-        $this->assertSame('277000', $result['actual'][1]['amount']);
+        $this->assertSame('48000', (string) OwnerFinancialEntries::query($month)->sum('amount'));
+        $window = $history->window('2026-10');
+        $this->assertSame('synthetic', $window['data_kind']);
+        $this->assertSame(['0', '48000', '0'], array_column($window['actual'], 'amount'));
     }
 
     public function test_closed_months_read_operational_income_without_explicit_source(): void

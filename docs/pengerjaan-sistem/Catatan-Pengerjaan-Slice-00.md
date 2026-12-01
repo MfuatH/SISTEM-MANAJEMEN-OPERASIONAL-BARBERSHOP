@@ -33,7 +33,7 @@
 - Membuat branch dari `main` yang telah dicocokkan dengan GitHub. Mengambil kerangka resmi Laravel 13 dan menyalin berkas aplikasi ke root repositori.
 - Menambahkan `artisan`, bootstrap, konfigurasi, model `User`, rute awal, migrasi bawaan, factory, seeder, dan tes bawaan. Dokumen desain dan aturan Git scaffold dipertahankan.
 - Menetapkan PHP `~8.5.0` pada `composer.json`, memasang dependensi dengan Composer di Laragon, dan menyimpan hasil resolusi di `composer.lock`. Menyesuaikan skrip bootstrap agar migrasi dijalankan secara eksplisit setelah koneksi MySQL diperiksa.
-- Menjalankan penemuan paket dan membuat kunci aplikasi untuk konfigurasi pengembangan dan pengujian. Menambahkan versi yang dipakai ke [bagian Stack teknis README](../../README.md#stack-teknis).
+- Menjalankan penemuan paket dan membuat kunci aplikasi untuk konfigurasi pengembangan dan pengujian. Menambahkan versi yang dipakai ke [bagian Stack teknis README](../Detail-Teknis-dan-Penggunaan.md#stack-teknis).
 
 ### 2. Lingkungan pengembangan dan pengujian
 

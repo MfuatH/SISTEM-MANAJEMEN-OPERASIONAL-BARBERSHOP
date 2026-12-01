@@ -79,7 +79,7 @@ Pembanding menghasilkan dua transaksi, empat baris pemasukan, dan total Rp78.200
 
 Implementasi memakai rute dan layout dari frontend terbaru. Penambahan Blade terbatas pada field diskon, isi sel harga katalog, dan harga pada form Kapster. Tema, sidebar, dan halaman Forecasting mengikuti `feature/ui-forecasting`.
 
-[Acuan desain database](Desain-Database-MySQL-Barbershop.md#12-usulan-slice-08--diskon-katalog) · [Rencana backend](Rencana-Backend-Sistem-Operasional-Barbershop.md#2-urutan-pengerjaan-backend) · [README](../../README.md#status-pengerjaan-per-slice)
+[Acuan desain database](Desain-Database-MySQL-Barbershop.md#12-usulan-slice-08--diskon-katalog) · [Rencana backend](Rencana-Backend-Sistem-Operasional-Barbershop.md#2-urutan-pengerjaan-backend) · [README](../Detail-Teknis-dan-Penggunaan.md#status-pengerjaan-per-slice)
 
 ---
 
