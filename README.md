@@ -75,7 +75,7 @@ Halaman utama setelah kapster memulai sesi. Bilah atas menampilkan nama kapster 
 Form untuk mencatat layanan yang dikerjakan kapster (pilihan layanan, nama pelanggan opsional, harga, dan produk yang dipakai). Pada tangkapan layar tampil kondisi awal "Belum ada layanan aktif" karena katalog layanan belum diisi owner. Tersedia tautan "Kembali ke dashboard".
 
 **5. Penjualan Produk**
-![Sistem Manajemen Operasional Barbershop](Assets/dashboard-kapster-Pencatatan-produk.jpeg)
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-kapster-Penjualan-produk.jpeg)
 Form untuk mencatat penjualan produk. Pada tangkapan layar tampil "Belum ada produk aktif dengan harga jual" karena produk belum memiliki harga jual di katalog.
 
 ### 2.3 Area Owner
