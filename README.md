@@ -61,17 +61,21 @@ Dibawah ini dijelaskan terkait teknologi apa saja yang digunakan beserta fungsin
 Halaman awal sistem dengan dua panel. Panel kiri berisi identitas "Pangkas Rambut Upin Ipin 11", slogan, dan tiga poin keunggulan sistem. Panel kanan berisi formulir "Nama Kapster" dengan tombol "Mulai sesi Kapster", serta tombol "Masuk Owner bagi pemilik. Garis barber pole memisahkan kedua panel.
 
 **2. Halaman Masuk Owner**
+![Sistem Manajemen Operasional Barbershop](Assets/Beranda-Login-Owner.jpeg)
 Memakai tata letak yang sama dengan beranda agar konsisten. Panel kanan berisi form "Username" dan "Kata sandi", tombol "Masuk", dan tautan "Kembali ke beranda".
 
 ### 2.2 Area Kapster
 
 **3. Dashboard Kapster**
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-kapster.jpeg)
 Halaman utama setelah kapster memulai sesi. Bilah atas menampilkan nama kapster dan tombol "Akhiri sesi". Terdapat dua kartu pilihan, "Layanan" dan "Produk", untuk memilih jenis pencatatan. Di bawahnya ada tabel "Pencatatan hari ini" (transaksi, waktu, nama pelanggan, item, jumlah, nilai) yang menggulir sendiri bila datanya banyak. Saat belum ada data, tampil keterangan "Belum ada pencatatan."
 
 **4. Pencatatan Layanan**
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-kapster-pencatatan-layanan.jpeg)
 Form untuk mencatat layanan yang dikerjakan kapster (pilihan layanan, nama pelanggan opsional, harga, dan produk yang dipakai). Pada tangkapan layar tampil kondisi awal "Belum ada layanan aktif" karena katalog layanan belum diisi owner. Tersedia tautan "Kembali ke dashboard".
 
 **5. Penjualan Produk**
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-kapster-pencatatan-produk.jpeg)
 Form untuk mencatat penjualan produk. Pada tangkapan layar tampil "Belum ada produk aktif dengan harga jual" karena produk belum memiliki harga jual di katalog.
 
 ### 2.3 Area Owner
@@ -79,9 +83,11 @@ Form untuk mencatat penjualan produk. Pada tangkapan layar tampil "Belum ada pro
 Semua halaman owner memakai sidebar berisi logo, menu (Home, Pemasukan, Pengeluaran, Rekap, Forecasting), dan tombol Keluar. Menu yang sedang dibuka ditandai dengan warna emas.
 
 **6. Home (Dashboard Owner)**
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-Owner-Beranda.jpeg)
 Ringkasan keuangan bulan berjalan dalam tiga card yaitu Total Pemasukan (aksen emas), Total Pengeluaran (aksen burgundy), dan Total Hasil Bersih (kartu gelap). Di bawahnya ada Grafik harian pemasukan dan pengeluaran yang dapat diganti antara batang dan garis, dilengkapi keterangan warna dan tautan Lihat angka per hari.
 
 **7. Pemasukan**
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-Owner-Pemasukan.jpeg)
 Daftar seluruh pemasukan bulan berjalan. Terdapat tombol "Katalog layanan" dan "Katalog produk", kolom pencarian (item, kapster, pelanggan, atau ID transaksi), tombol "Cari" dan "Ekspor Excel", card "Total bulan berjalan", serta tabel rinci (ID transaksi, waktu, kapster, pelanggan, jenis, item, jumlah, harga satuan, nilai).
 
 **8. Katalog Layanan**
@@ -97,13 +103,16 @@ Sama seperti katalog layanan, tetapi untuk produk (nama, harga jual, status, tin
 Form berisi Nama produk dan Harga jual (Rp). Terdapat petunjuk bahwa harga jual harus diisi agar produk muncul di form kapster.
 
 **12. Pengeluaran**
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-Owner-Pengeluaran.jpeg)
 Daftar pengeluaran bulan berjalan dengan tombol Tambah pengeluaran, pencarian (ID atau deskripsi), Ekspor Excel, kartu Total bulan berjalan, dan tabel (ID pengeluaran, tanggal, deskripsi, jumlah).
 
 **13. Tambah Pengeluaran**
 Form berisi Tanggal pengeluaran, Deskripsi, dan Jumlah (Rp) dengan tombol Simpan dan tautan kembali.
 
 **14. Rekap**
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-Owner-Rekapitulasi.jpeg)
 Laporan keuangan gabungan. Bagian filter berisi Bulan (WIB), Jenis rincian, dan Cari rincian, dengan tombol Terapkan filter dan Ekspor Excel. Di bawahnya ada ringkasan total pemasukan, pengeluaran, dan hasil bersih, serta tabel Rincian transaksi dengan baris total nominal, pendapatan kotor, dan pendapatan bersih.
 
 **15. Forecasting**
+![Sistem Manajemen Operasional Barbershop](Assets/dashboard-Owner-Forecasting.jpeg)
 Menampilkan proyeksi pemasukan bulan berikutnya. Terdapat tombol "Perbarui prediksi", notifikasi status yang ditandai dengan warna hijau untuk informasi dan kuning untuk peringatan, card prediksi, grafik pemasukan bulanan menggunakan diagran batang berwarna emas untuk data historis dan batang berwarna burgundy bergaris untuk prediksi, serta card evaluasi seperti bulan uji, MAE model, galat pembanding. Data forecasting ini akan muncul dengan membutuhkan data historis 3 bulan ke belakang.
