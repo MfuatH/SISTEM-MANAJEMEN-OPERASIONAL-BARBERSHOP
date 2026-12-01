@@ -44,3 +44,5 @@ RUN ldconfig \
     && apache2ctl configtest
 
 EXPOSE 8080
+
+CMD ["sh", "-c", "echo mods: $(ls /etc/apache2/mods-enabled | grep -i mpm | tr '\\n' ' '); env | grep -i -E '^APACHE' | sed 's/=.*//'; rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*; exec apache2-foreground"]
