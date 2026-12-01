@@ -92,7 +92,7 @@ Form berisi Nama layanan dan Harga (Rp) dengan tombol Simpan dan tautan Kembali 
 **10. Katalog Produk**
 Sama seperti katalog layanan, tetapi untuk produk (nama, harga jual, status, tindakan).
 
-**11. Tambah / Ubah Produk **
+**11. Tambah / Ubah Produk**
 Form berisi Nama produk dan Harga jual (Rp). Terdapat petunjuk bahwa harga jual harus diisi agar produk muncul di form kapster.
 
 **12. Pengeluaran**
