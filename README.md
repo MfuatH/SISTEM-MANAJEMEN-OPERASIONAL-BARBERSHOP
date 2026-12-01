@@ -1,180 +1,108 @@
-# Sistem Manajemen Operasional Barbershop
+# Dokumentasi Desain Antarmuka Sistem Manajemen Operasional Barbershop
 
-Aplikasi untuk mencatat transaksi, pengeluaran, dan laporan keuangan barbershop satu lokasi. Dikembangkan oleh Kelompok 6 Kelas 2023C dengan Pangkas Rambut Upin Ipin 11 sebagai lokasi pengujian.
+## 1. Deskripsi Project
 
----
+Sistem Manajemen Operasional "Pangkas Rambut Upin Ipin 11" adalah aplikasi berbasis web untuk membantu pengelolaan operasional harian barbershop. Sistem ini mencakup pencatatan transaksi layanan dan penjualan produk oleh kapster, pencatatan pemasukan dan pengeluaran, pengelolaan katalog layanan dan produk beserta harganya, rekap laporan keuangan, serta fitur *forecasting* untuk memproyeksikan pemasukan bulan berikutnya. Sistem membedakan dua jenis pengguna yaitu:
 
-## Cara kerja
+- **Kapster** dapat login hanya dengan memasukkan username tanpa password dan berfokus mencatat transaksi dengan cepat.
+- **Owner (pemilik)** dapat login dengan memasukkan username dan password untuk memantau keuangan serta mengelola data usaha.
 
-| Sesi | Alur utama |
-| --- | --- |
-| Kapster | Mulai dari beranda dengan mengisi nama. Tombol **Layanan** mencatat beberapa layanan dan penjualan produk opsional. Tombol **Produk** mencatat penjualan produk saja. Nama pelanggan opsional dan harga diambil dari katalog. |
-| Owner | Owner dan Admin merujuk pada akun yang sama. Masuk dengan username dan kata sandi. Kelola katalog layanan dan produk dari Pemasukan, catat pengeluaran, lihat Home dan Rekap, serta ekspor laporan ke Excel. |
+Project ini dikerjakan secara berkelompok. Bagian yang dikerjakan dalam dokumentasi ini adalah perancangan dan implementasi desain antarmuka (UI/UX), sedangkan logika sistem, basis data, dan fitur backend dikerjakan oleh anggota tim lain.
 
-**Home**, **Pemasukan**, dan **Pengeluaran** mengikuti bulan berjalan WIB. **Rekap** menyimpan riwayat lintas bulan, mendukung filter bulan dan jenis, serta menampilkan hasil bersih dari pemasukan dikurangi pengeluaran.
+### 1.1 Fokus Pekerjaan (Desain Antarmuka)
 
-**Forecasting** aktif secara bawaan. Owner bisa melihat tiga bulan histori dan satu bulan prediksi pemasukan kotor dalam grafik batang atau garis, serta memperbarui prediksi secara manual. [Rincian kebutuhan dan keputusan](docs/pengerjaan-sistem/Desain-Database-MySQL-Barbershop.md#2-perubahan-kebutuhan-dan-keputusan-terbuka)
+Desain mengusung tema Modern Classic Barbershop, yaitu perpaduan identitas barbershop yang klasik dengan tampilan antarmuka yang bersih dan modern. Tujuannya agar sistem terasa sesuai dengan karakter usaha, mudah dibaca, dan nyaman dipakai setiap hari. Beberapa prinsip yang dipegang:
 
----
+- **Konsisten:** semua halaman memakai warna, font, dan pola komponen yang sama.
+- **Fokus pada data:** tabel dan angka keuangan ditampilkan jelas dengan kontras yang cukup.
+- **Layar penuh dan wadah tetap:** setiap halaman memenuhi layar, ukuran kontainer tidak berubah ubah, dan hanya isi tabel yang menggulir bila datanya banyak.
+- **Responsif:** ukuran huruf menyesuaikan lebar layar, dan tampilan tetap rapi di laptop maupun ponsel.
 
-## Status pengerjaan per slice
+### 1.2 Pemilihan Warna dan Karakteristiknya
 
-| Slice | Pekerjaan | Status |
-| --- | --- | --- |
-| 00 | Fondasi Laravel dan MySQL | Selesai |
-| 01 | Login dan akses Owner | Selesai |
-| 02 | Katalog layanan | Selesai |
-| 03 | Sesi Kapster | Selesai |
-| 04 | Master pelanggan | Dilewati. Nama pelanggan menjadi keterangan opsional. |
-| 05 | Pencatatan layanan dan produk | Selesai |
-| 06 | Pemasukan Owner | Selesai |
-| 07 | Pengeluaran Owner | Selesai |
-| 08 | Koreksi Owner dan jejak audit | Dilewati. Alur operasional saat ini sudah sesuai kebutuhan. |
-| 09 | Rekap keuangan dan Excel | Selesai |
-| 10 | Dashboard Owner | Selesai |
-| 11 | Histori dan data demo Forecasting | Selesai |
-| 12 | Backend, grafik acuan, dan refresh Forecasting | Selesai diuji |
+Dibawah ini merupakan penjelasan dari warna, kode warna, pengunaan, dan karakteristik dari warna yang digunakan sehingga bisa cocok dengan tema yang dipilih: 
+1. Charcoal (`#1C1C1E`) digunakan pada Latar halaman masuk dan beranda, sidebar owner, kartu total yang memiliki kesan maskulin, kokoh, profesional, dan elegan membuat warna emas tampak menonjol.
+2. Emas / kuningan (`#C9A24B`) digunakan pada Tombol utama, menu aktif, logo, angka penting, ikon sehingga memiliki kesan premium dan hangat serta dapat menarik perhatian pada elemen yang perlu ditindaklanjuti.
+3. Krem (`#F5F1EA`) untuk backgroung, (`#FAF7F1`) untuk permukaan yang digunkan pada Latar area konten owner, kolom filter dan pencarian yang terkesan lembut dan nyaman untuk dibaca lama juga lebih hangat daripada putih murni.
+4. Burgundy (`#7A1F2B`) digunakan pada Pengeluaran, data prediksi, motif garis sehingga terkesan tegas dan klasik karena kontras dengan emas sehingga pemasukan dan pengeluaran mudah dibedakan.
+5. Putih (`#FFFFFF`) digunakan pada Kartu dan tabel bersih sehingga dapat menjaga keterbacaan data.
+6. Hijau (`#3F8F5B`) / kuning (`#D9A21B`) / merah (`#B5413B`) digunakan pada Notifikasi berhasil, peringatan, galat dengan Warna status yang sudah dikenal pengguna.
+7. Motif garis barber pole memiliki Kombinasi emas, burgundy, dan putih dipakai sebagai garis diagonal pemisah pada halaman masuk dan pada bilah atas dashboard kapster. Motif ini mengacu pada tiang barbershop tradisional sebagai identitas visual.
+8. Pembagian suasana pada Area kapster dan halaman masuk memakai tema gelap (cepat dikenali dan nyaman di ruang kerja), sedangkan area owner memakai sidebar gelap dengan konten terang agar tabel dan angka laporan mudah dibaca.
 
----
+### 1.3 Tipografi
 
-## Status backend dan kesiapan frontend
+- **Playfair Display** (serif) untuk judul dan angka besar sehingga memberi nuansa klasik dan elegan.
+- **Inter** (sans-serif) untuk isi teks, label, dan tabel sehingga terlihat bersih dan mudah dibaca pada ukuran kecil.
 
-`main` memuat backend hingga Slice 12 dan halaman acuan Forecasting. Gunakan `feat/integrasi-backend-frontend` untuk uji manual dengan tampilan Modern Classic. Desain akhir Forecasting menjadi bagian pekerjaan frontend. [Branch integrasi](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/tree/feat/integrasi-backend-frontend) · [Kesiapan tiap halaman](docs/pengerjaan-sistem/Rencana-Backend-Sistem-Operasional-Barbershop.md#kesiapan-frontend-per-tahap)
+### 1.4 Teknologi yang Digunakan
 
----
+Dibawah ini dijelaskan terkait teknologi apa saja yang digunakan beserta fungsinya:
+1. Laravel Blade. Tampilan disusun dari satu layout dasar (`@extends`, `@section`, `@include`) dan komponen yang dipakai ulang, serta langsung terhubung dengan data dari backend.
+2. HTML5. Struktur halaman semantik (header, nav, section, tabel, form)
+3. CSS3. Seluruh penataan visual seperti Warna, font, dan jarak diatur lewat variabel CSS (*design token*) di blok `:root` sehingga tema mudah diubah dari satu tempat.
+4. Flexbox dan CSS Grid. Tata letak sidebar, kartu statistik, dan form. 
+5. Satuan`dvh`, `rem`, dan `clamp()`. Halaman memenuhi layar, ukuran huruf menyesuaikan lebar layar.
+6. Media query. Penyesuaian untuk ponsel dan laptop berlayar pendek.
+7. Google Fonts. Memuat Playfair Display dan Inter.
+8. SVG inline. Ikon (gunting, menu, ekspor, dan lainnya) yang ringan dan mengikuti warna teks.
+9. JavaScript. Interaksi grafik harian (batang/garis), dialog katalog, dan form dinamis.
+10. Figma. Perancangan wireframe dan desain awal.
+11. Git dan GitHub. Kolaborasi tim dengan branch fitur, pull request, dan review.
+12. Jira. Pelaporan progres tugas.
 
-## Dokumen acuan
 
-- [Desain database](docs/pengerjaan-sistem/Desain-Database-MySQL-Barbershop.md) dan [rencana backend](docs/pengerjaan-sistem/Rencana-Backend-Sistem-Operasional-Barbershop.md).
-- [Catatan pengerjaan per slice](docs/pengerjaan-sistem/) dan [acuan observasi, Charter, serta QMP](docs/tugas-kuliah/README.md).
-- [Histori Forecasting](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-11.md), [hasil uji Forecasting](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-12.md), dan [kontrak JSON](forecasting/contract/v1/README.md).
+## 2. Penjelasan Singkat Setiap Halaman
 
----
+### 2.1 Halaman Umum
 
-## Panduan teknis
+**1. Beranda (Halaman Masuk Kapster)**
+Halaman awal sistem dengan dua panel. Panel kiri berisi identitas "Pangkas Rambut Upin Ipin 11", slogan, dan tiga poin keunggulan sistem. Panel kanan berisi formulir "Nama Kapster" dengan tombol "Mulai sesi Kapster", serta tombol "Masuk Owner bagi pemilik. Garis barber pole memisahkan kedua panel.
 
-Jalankan perintah PowerShell dari folder utama proyek.
+**2. Halaman Masuk Owner**
+Memakai tata letak yang sama dengan beranda agar konsisten. Panel kanan berisi form "Username" dan "Kata sandi", tombol "Masuk", dan tautan "Kembali ke beranda".
 
-[Setup aplikasi](#menjalankan-aplikasi-untuk-pengembangan) · [Pengujian](#menjalankan-pengujian-lokal) · [Forecasting](#menjalankan-forecasting-owner)
+### 2.2 Area Kapster
 
-### Stack teknis
+**3. Dashboard Kapster**
+Halaman utama setelah kapster memulai sesi. Bilah atas menampilkan nama kapster dan tombol "Akhiri sesi". Terdapat dua kartu pilihan, "Layanan" dan "Produk", untuk memilih jenis pencatatan. Di bawahnya ada tabel "Pencatatan hari ini" (transaksi, waktu, nama pelanggan, item, jumlah, nilai) yang menggulir sendiri bila datanya banyak. Saat belum ada data, tampil keterangan "Belum ada pencatatan."
 
-| Bagian | Teknologi dan versi acuan |
-| --- | --- |
-| Backend | PHP **8.5.12** dan Laravel **13.42.0** |
-| Database | MySQL **8.4.3 LTS** |
-| Pengembangan lokal | Laragon **8.8.0** dan Composer **2.10.3** |
-| Tampilan | Blade dan JavaScript. Node.js **24** untuk pengembangan aset dengan Vite. |
-| Ekspor Excel | OpenSpout **5.14.0** dan Brick Math **1.0.0** untuk perhitungan rupiah |
-| Pengujian | PHPUnit **12.5.44** |
-| Forecasting | Python **3.14.0** dan scikit-learn **1.9.0** untuk Regresi Linier |
+**4. Pencatatan Layanan**
+Form untuk mencatat layanan yang dikerjakan kapster (pilihan layanan, nama pelanggan opsional, harga, dan produk yang dipakai). Pada tangkapan layar tampil kondisi awal "Belum ada layanan aktif" karena katalog layanan belum diisi owner. Tersedia tautan "Kembali ke dashboard".
 
-Rujuk [versi dependensi PHP](composer.lock), [dependensi Python](forecasting/requirements.txt), dan [catatan fondasi](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-00.md).
+**5. Penjualan Produk**
+Form untuk mencatat penjualan produk. Pada tangkapan layar tampil "Belum ada produk aktif dengan harga jual" karena produk belum memiliki harga jual di katalog.
 
-### Struktur folder
+### 2.3 Area Owner
 
-Folder berikut dipakai di `main` dan branch integrasi.
+Semua halaman owner memakai sidebar berisi logo, menu (Home, Pemasukan, Pengeluaran, Rekap, Forecasting), dan tombol Keluar. Menu yang sedang dibuka ditandai dengan warna emas.
 
-```text
-.
-├── app/
-│   ├── Console/Commands/         # Buat akun Owner, impor histori, dan perbarui prediksi
-│   ├── Http/                     # Controller, middleware, dan validasi request
-│   ├── Models/                   # Model Eloquent
-│   └── Services/                 # Logika pencatatan, laporan, dan Forecasting/
-├── config/                       # Konfigurasi Laravel, database, dan Forecasting
-├── database/                     # migrations/, factories/, dan seeders/
-├── docs/                         # Catatan slice, desain database, dan acuan kuliah
-├── forecasting/                  # Skrip Python, requirements, dan kontrak JSON
-├── public/js/                    # Grafik Owner dan pop-up katalog
-├── resources/views/              # Blade untuk beranda, Kapster, katalog, dan Owner
-├── routes/                       # web.php, forecasting.php, dan jadwal di console.php
-├── storage/app/private/imports/  # Berkas impor lokal
-└── tests/                        # Pengujian Feature dan Unit
-```
+**6. Home (Dashboard Owner)**
+Ringkasan keuangan bulan berjalan dalam tiga card yaitu Total Pemasukan (aksen emas), Total Pengeluaran (aksen burgundy), dan Total Hasil Bersih (kartu gelap). Di bawahnya ada Grafik harian pemasukan dan pengeluaran yang dapat diganti antara batang dan garis, dilengkapi keterangan warna dan tautan Lihat angka per hari.
 
-### Menjalankan aplikasi untuk pengembangan
+**7. Pemasukan**
+Daftar seluruh pemasukan bulan berjalan. Terdapat tombol "Katalog layanan" dan "Katalog produk", kolom pencarian (item, kapster, pelanggan, atau ID transaksi), tombol "Cari" dan "Ekspor Excel", card "Total bulan berjalan", serta tabel rinci (ID transaksi, waktu, kapster, pelanggan, jenis, item, jumlah, harga satuan, nilai).
 
-1. Aktifkan PHP 8.5 dan MySQL 8.4 di Laragon. Buat database lokal `barbershop_dev` dan pastikan akun MySQL bisa mengaksesnya. Jalankan perintah berikut.
+**8. Katalog Layanan**
+Dialog yang muncul di atas halaman Pemasukan, sehingga owner tidak berpindah halaman. Berisi tombol "Tambah layanan" dan tabel layanan yang berisikan nama, harga, status, tindakan ubah, arsipkan, atau hapus.
 
-   ```powershell
-   php -v
-   if (!(Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -Destination .env }
-   composer install
-   ```
+**9. Tambah / Ubah Layanan**
+Form berisi Nama layanan dan Harga (Rp) dengan tombol Simpan dan tautan Kembali ke katalog.
 
-2. Atur koneksi MySQL di `.env`. Sesuaikan `DB_PORT`, `DB_USERNAME`, dan `DB_PASSWORD` dengan Laragon lokal.
+**10. Katalog Produk**
+Sama seperti katalog layanan, tetapi untuk produk (nama, harga jual, status, tindakan).
 
-   ```dotenv
-   APP_URL=http://127.0.0.1:8000
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=barbershop_dev
-   DB_USERNAME=barbershop_dev
-   DB_PASSWORD=
-   ```
+**11. Tambah / Ubah Produk **
+Form berisi Nama produk dan Harga jual (Rp). Terdapat petunjuk bahwa harga jual harus diisi agar produk muncul di form kapster.
 
-3. Jika `APP_KEY` masih kosong, jalankan `php artisan key:generate`. Bersihkan cache konfigurasi dan periksa tujuan koneksi. Jalankan migrasi setelah `db:show` menampilkan MySQL 8.4 dan database pengembangan.
+**12. Pengeluaran**
+Daftar pengeluaran bulan berjalan dengan tombol Tambah pengeluaran, pencarian (ID atau deskripsi), Ekspor Excel, kartu Total bulan berjalan, dan tabel (ID pengeluaran, tanggal, deskripsi, jumlah).
 
-   ```powershell
-   php artisan config:clear
-   php artisan db:show
-   php artisan migrate
-   ```
+**13. Tambah Pengeluaran**
+Form berisi Tanggal pengeluaran, Deskripsi, dan Jumlah (Rp) dengan tombol Simpan dan tautan kembali.
 
-4. Jika database belum memiliki akun Owner, jalankan `php artisan owner:create pemilik --name="Pemilik"` dan isi kata sandi saat diminta. Jalankan server dengan perintah berikut.
+**14. Rekap**
+Laporan keuangan gabungan. Bagian filter berisi Bulan (WIB), Jenis rincian, dan Cari rincian, dengan tombol Terapkan filter dan Ekspor Excel. Di bawahnya ada ringkasan total pemasukan, pengeluaran, dan hasil bersih, serta tabel Rincian transaksi dengan baris total nominal, pendapatan kotor, dan pendapatan bersih.
 
-   ```powershell
-   php artisan serve --host=127.0.0.1 --port=8000 --no-reload
-   ```
-
-Buka [beranda Kapster](http://127.0.0.1:8000/) atau [login Owner](http://127.0.0.1:8000/owner/login). Gunakan `--no-reload` di Windows agar proses Python Forecasting berfungsi. Mulai ulang server setelah mengubah `.env`.
-
-Jika mengembangkan aset lewat Vite, gunakan Node.js 24. Jalankan `npm install`, lalu `npm run dev` di terminal kedua.
-
-### Menjalankan pengujian lokal
-
-Salin `.env.example` ke `.env.testing` jika berkas pengujian belum ada. Atur `APP_ENV=testing`, isi `APP_KEY` dengan kunci lokal, dan arahkan koneksi ke MySQL khusus `barbershop_test`. Cek nama database sebelum migrasi dan tes.
-
-```powershell
-php artisan db:show --env=testing
-php artisan migrate --env=testing
-php artisan test --env=testing
-```
-
-### Alur kerja Git dan GitHub
-
-Ambil `main` terbaru sebelum membuat branch. Gunakan `feat/` untuk fitur dan `chore/` untuk dokumentasi atau pemeliharaan. Uji perubahan dan perbarui catatan slice yang sama. Ajukan PR ke `main` dan merge setelah disetujui. Simpan `.env`, kredensial, dan berkas transaksi asli di lingkungan lokal.
-
-### Menjalankan Forecasting Owner
-
-Siapkan lingkungan Python dan pasang dependensinya. Salin baris `FORECAST_PYTHON` yang tercetak ke `.env`, lalu jalankan `php artisan config:clear` dan mulai ulang server. Forecasting aktif secara bawaan. Ubah `FORECAST_ENABLED` menjadi `true` jika konfigurasi lokal sebelumnya mematikannya.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r forecasting/requirements.txt
-'FORECAST_PYTHON="' + (Resolve-Path -LiteralPath .\.venv\Scripts\python.exe).Path.Replace('\', '/') + '"'
-```
-
-#### 1A. Forecasting demo dengan data sintetis
-
-Gunakan database lokal khusus demo yang sudah dimigrasikan.
-
-```powershell
-.\.venv\Scripts\python.exe forecasting/generate_synthetic_history.py storage/app/private/imports/slice11-synthetic-20261124
-php artisan forecast:demo-import slice11-synthetic-20261124
-php artisan forecast:history-window 2026-11
-```
-
-Di **Rekap → Pemasukan**, histori Juli–Oktober 2026 tampil berlabel **(Demo)**. Paket yang sama bisa diimpor ulang tanpa menambah transaksi. Prediksi demo **Rp8.573.667** memakai Agustus–Oktober untuk target November 2026. Refresh selalu memakai bulan berjalan WIB. Jika ada bulan yang belum tersedia, lihat `missing_months`. [Rincian data demo](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-11.md)
-
-#### 1B. Forecasting dengan data operasional
-
-Gunakan database transaksi asli. Laravel membaca tiga bulan tertutup dari Pemasukan. Jalankan `php artisan forecast:history-window`, pastikan histori lengkap dan `data_kind=actual`, lalu cocokkan totalnya dengan Rekap. Untuk histori dari berkas lama atau bulan yang benar-benar bernilai Rp0, ikuti [panduan pemilihan sumber](docs/pengerjaan-sistem/Catatan-Pengerjaan-Slice-11.md#cara-meninjau).
-
-#### Membuat dan memperbarui prediksi
-
-Login sebagai Owner dan buka [Forecasting](http://127.0.0.1:8000/owner/forecasting). Klik **Perbarui prediksi**, lalu cek grafik dan **Lihat angka per bulan**. Jika hasil belum tersedia, periksa `missing_months` dan jalur Python.
-
-Jalankan `php artisan schedule:work` pada terminal kedua untuk pembaruan otomatis lokal. Scheduler memeriksa setiap jam dan menerbitkan satu hasil siap per bulan ketika histori lengkap. Pada server, jalankan `php artisan schedule:run` setiap menit melalui scheduler sistem. [Kontrak endpoint dan status](forecasting/contract/v1/README.md)
+**15. Forecasting**
+Menampilkan proyeksi pemasukan bulan berikutnya. Terdapat tombol "Perbarui prediksi", notifikasi status yang ditandai dengan warna hijau untuk informasi dan kuning untuk peringatan, card prediksi, grafik pemasukan bulanan menggunakan diagran batang berwarna emas untuk data historis dan batang berwarna burgundy bergaris untuk prediksi, serta card evaluasi seperti bulan uji, MAE model, galat pembanding. Data forecasting ini akan muncul dengan membutuhkan data historis 3 bulan ke belakang.
