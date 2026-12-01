@@ -13,5 +13,8 @@
   "predictions": [],
   "evaluation": null,
   "warnings": [],
-  "status": "insufficient_data"
+  "status": "insufficient_data",
+  "missing_months": [
+    "2026-11"
+  ]
 }

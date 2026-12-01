@@ -25,7 +25,20 @@ final readonly class HistoryPackage
         public string $manifestHash,
         public array $months,
         public array $statistics,
+        public string $mappingVersion = self::MAPPING_VERSION,
     ) {}
+
+    public static function fromUpload(array $summary): self
+    {
+        return new self(
+            'upload-'.substr($summary['hash'], 0, 12),
+            'uploaded',
+            $summary['hash'],
+            $summary['months'],
+            ['transactions' => $summary['transactions'], 'items' => $summary['items']],
+            UploadedHistory::MAPPING_VERSION,
+        );
+    }
 
     public static function fromDirectory(string $relativeDirectory): self
     {

@@ -55,7 +55,8 @@ class RecordBarberIncome
                             "services.$index.service_id" => 'Layanan ini sudah tidak aktif. Pilih layanan yang tersedia.',
                         ]);
                     }
-                    if ($service->current_price !== $item['quoted_price']) {
+                    $effectivePrice = $service->effectivePrice();
+                    if ($effectivePrice !== $item['quoted_price']) {
                         throw ValidationException::withMessages([
                             "services.$index.quoted_price" => 'Harga layanan berubah. Tinjau harga terbaru, lalu simpan kembali.',
                         ]);
@@ -70,7 +71,9 @@ class RecordBarberIncome
                     $entries[] = [
                         'service_id' => $service->id,
                         'service_name' => $service->name,
-                        'amount' => $service->current_price,
+                        'amount' => $effectivePrice,
+                        'original_unit_price' => $service->current_price,
+                        'discount_percent' => $service->discount_percent,
                     ];
                 }
 
@@ -82,7 +85,8 @@ class RecordBarberIncome
                             "products.$index.product_id" => 'Produk ini tidak tersedia untuk dijual.',
                         ]);
                     }
-                    if ($product->sale_price !== $item['quoted_price']) {
+                    $effectivePrice = $product->effectivePrice();
+                    if ($effectivePrice !== $item['quoted_price']) {
                         throw ValidationException::withMessages([
                             "products.$index.quoted_price" => 'Harga jual produk berubah. Tinjau harga terbaru, lalu simpan kembali.',
                         ]);
@@ -92,7 +96,9 @@ class RecordBarberIncome
                         'product_id' => $product->id,
                         'product_name' => $product->name,
                         'quantity' => $item['quantity'],
-                        'unit_price' => $product->sale_price,
+                        'unit_price' => $effectivePrice,
+                        'original_unit_price' => $product->sale_price,
+                        'discount_percent' => $product->discount_percent,
                     ];
                 }
 

@@ -43,7 +43,9 @@
                 @forelse ($services as $service)
                     <tr>
                         <td>{{ $service->name }}</td>
-                        <td class="number amount">Rp{{ number_format((int) $service->current_price, 0, ',', '.') }}</td>
+                        <td class="number amount">
+                            @include('master.catalog.price', ['item' => $service, 'originalPrice' => $service->current_price])
+                        </td>
                         <td>
                             <span class="badge {{ $service->archived_at === null ? 'badge-active' : 'badge-archived' }}">{{ $service->archived_at === null ? 'Aktif' : 'Diarsipkan' }}</span>
                         </td>

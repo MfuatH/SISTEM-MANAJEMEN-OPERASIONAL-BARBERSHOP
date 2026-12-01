@@ -48,8 +48,10 @@
                                 <select data-field="service_id" data-item required>
                                     <option value="">Pilih layanan</option>
                                     @foreach ($services as $service)
-                                        <option value="{{ $service->id }}" data-price="Rp{{ number_format((int) $service->current_price, 0, ',', '.') }}"
-                                            data-amount="{{ $service->current_price }}">{{ $service->name }}</option>
+                                        @php($price = $service->effectivePrice())
+                                        <option value="{{ $service->id }}" data-price="Rp{{ number_format((int) $price, 0, ',', '.') }}"
+                                            data-amount="{{ $price }}" data-original-amount="{{ $service->current_price }}"
+                                            data-discount-percent="{{ $service->discount_percent }}">{{ $service->name }}</option>
                                     @endforeach
                                 </select>
                             </label>
@@ -73,7 +75,8 @@
                                 <select data-field="product_id" data-item required>
                                     <option value="">Pilih produk</option>
                                     @foreach ($products as $product)
-                                        <option value="{{ $product->id }}" data-amount="{{ $product->sale_price }}">{{ $product->name }}</option>
+                                        <option value="{{ $product->id }}" data-amount="{{ $product->effectivePrice() }}"
+                                            data-original-amount="{{ $product->sale_price }}" data-discount-percent="{{ $product->discount_percent }}">{{ $product->name }}</option>
                                     @endforeach
                                 </select>
                             </label>
@@ -104,6 +107,7 @@
             const totalOutput = document.getElementById('income-total');
             const productSale = {{ $productSale ? 'true' : 'false' }};
             const rupiah = new Intl.NumberFormat('id-ID');
+            const percent = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
             const groups = [
                 { key: 'services', required: !productSale, old: {{ Illuminate\Support\Js::from(old('services', [])) }} },
                 { key: 'products', required: productSale, old: {{ Illuminate\Support\Js::from(old('products', [])) }} },
@@ -131,7 +135,13 @@
                         const amount = selected?.dataset.amount ?? '';
                         const quantity = row.querySelector('[data-field="quantity"]')?.value ?? '1';
                         row.querySelector('[data-field="quoted_price"]').value = amount;
-                        row.querySelector('[data-price-output]').textContent = amount ? 'Rp' + rupiah.format(BigInt(amount)) : '—';
+                        let priceLabel = amount ? 'Rp' + rupiah.format(BigInt(amount)) : '—';
+                        if (amount && selected.dataset.discountPercent) {
+                            const discount = percent.format(Number(selected.dataset.discountPercent));
+                            const original = rupiah.format(BigInt(selected.dataset.originalAmount));
+                            priceLabel += ' (diskon ' + discount + '% dari Rp' + original + ')';
+                        }
+                        row.querySelector('[data-price-output]').textContent = priceLabel;
                         row.querySelector('[data-remove]').disabled = group.required && rows.length === 1;
                         if (!amount || !/^[1-9][0-9]*$/.test(quantity) || BigInt(quantity) > 4294967295n) {
                             ready = false;

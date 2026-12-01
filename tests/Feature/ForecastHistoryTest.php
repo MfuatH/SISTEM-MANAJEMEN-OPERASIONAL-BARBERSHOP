@@ -7,6 +7,8 @@ use App\Models\Product;
 use App\Models\Service;
 use App\Services\Forecasting\HistoryPackage;
 use App\Services\Forecasting\MonthlyRevenueHistory;
+use App\Services\OwnerFinancialEntries;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -132,6 +134,34 @@ class ForecastHistoryTest extends TestCase
         $this->assertSame(['2026-08'], $history->window()['missing_months']);
         $this->artisan('forecast:month-source', ['month' => '2026-10', 'source' => 'application'])->assertFailed();
         $this->assertSame(['2026-08', '2026-10'], $history->window('2026-11')['missing_months']);
+    }
+
+    public function test_existing_linked_transactions_remain_readable(): void
+    {
+        $history = app(MonthlyRevenueHistory::class);
+        $batch = $history->import(HistoryPackage::fromDirectory($this->package('legacy')), true, null);
+        $this->recordTransaction('2026-08-01 03:00:00', withProduct: true);
+        DB::table('income_transactions')->update(['demo_import_id' => $batch]);
+        $history->selectSource('2026-08', 'application', null);
+
+        $month = CarbonImmutable::parse('2026-08-01', 'Asia/Jakarta');
+        $this->assertSame('48000', (string) OwnerFinancialEntries::query($month)->sum('amount'));
+        $window = $history->window('2026-10');
+        $this->assertSame('synthetic', $window['data_kind']);
+        $this->assertSame(['0', '48000', '0'], array_column($window['actual'], 'amount'));
+    }
+
+    public function test_closed_months_read_operational_income_without_explicit_source(): void
+    {
+        $this->recordTransaction('2026-06-30 17:00:00.000000', withProduct: false);
+        $this->recordTransaction('2026-08-31 17:00:00.000000', withProduct: true);
+
+        $window = app(MonthlyRevenueHistory::class)->window('2026-10');
+
+        $this->assertSame(['2026-08'], $window['missing_months']);
+        $this->assertSame(['2026-07', '2026-09'], array_column($window['actual'], 'month'));
+        $this->assertSame(['18000', '48000'], array_column($window['actual'], 'amount'));
+        $this->assertDatabaseCount('forecast_month_sources', 0);
     }
 
     private function package(string $version, string $amount = '277000', string $complete = '1'): string

@@ -34,7 +34,9 @@
                 @forelse ($products as $product)
                     <tr>
                         <td>{{ $product->name }}</td>
-                        <td class="number {{ $product->sale_price === null ? 'muted' : 'amount' }}">{{ $product->sale_price === null ? 'Belum ada harga jual' : 'Rp'.number_format((int) $product->sale_price, 0, ',', '.') }}</td>
+                        <td class="number {{ $product->sale_price === null ? 'muted' : 'amount' }}">
+                            @include('master.catalog.price', ['item' => $product, 'originalPrice' => $product->sale_price])
+                        </td>
                         <td><span class="badge {{ $product->archived_at ? 'badge-archived' : 'badge-active' }}">{{ $product->archived_at ? 'Diarsipkan' : 'Aktif' }}</span></td>
                         <td>
                             @include('master.catalog.actions', [

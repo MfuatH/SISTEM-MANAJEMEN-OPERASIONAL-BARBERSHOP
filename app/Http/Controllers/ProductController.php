@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SaveProductRequest;
 use App\Models\Product;
+use App\Services\SaveCatalogItem;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -26,9 +27,9 @@ class ProductController extends Controller
         return view('master.products.form', ['product' => new Product]);
     }
 
-    public function store(SaveProductRequest $request): RedirectResponse
+    public function store(SaveProductRequest $request, SaveCatalogItem $catalog): RedirectResponse
     {
-        Product::create($request->validated());
+        $catalog->save(new Product, $request->validated());
 
         return to_route('owner.products.index')->with('status', 'Produk berhasil ditambahkan.');
     }
@@ -38,9 +39,9 @@ class ProductController extends Controller
         return view('master.products.form', ['product' => $product]);
     }
 
-    public function update(SaveProductRequest $request, Product $product): RedirectResponse
+    public function update(SaveProductRequest $request, Product $product, SaveCatalogItem $catalog): RedirectResponse
     {
-        $product->update($request->validated());
+        $catalog->save($product, $request->validated());
 
         return to_route('owner.products.index')->with('status', 'Produk berhasil diperbarui.');
     }

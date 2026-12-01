@@ -35,6 +35,8 @@
             @enderror
         </div>
 
+        @include('master.catalog.discount-field', ['item' => $product])
+
         <button type="submit">Simpan</button>
     </form>
 @endsection

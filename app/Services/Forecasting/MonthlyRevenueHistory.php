@@ -17,7 +17,7 @@ class MonthlyRevenueHistory
         return DB::transaction(function () use ($package, $activate, $ownerId): int {
             $identity = [
                 'manifest_sha256' => $package->manifestHash,
-                'mapping_version' => HistoryPackage::MAPPING_VERSION,
+                'mapping_version' => $package->mappingVersion,
             ];
             DB::table('historical_imports')->upsert([$identity + [
                 'dataset_version' => $package->version,
@@ -45,6 +45,53 @@ class MonthlyRevenueHistory
 
             return $importId;
         }, attempts: 3);
+    }
+
+    public function uploadSources(array $months): array
+    {
+        $selected = DB::table('forecast_month_sources')
+            ->whereIn('month_start', $months)->get()->keyBy('month_start');
+        $sources = [];
+        foreach ($months as $month) {
+            $sources[$month] = $this->currentSource($month, $selected->get($month));
+        }
+
+        return $sources;
+    }
+
+    public function confirmUpload(HistoryPackage $package, array $choices, array $previousSources, int $ownerId): void
+    {
+        DB::transaction(function () use ($package, $choices, $previousSources, $ownerId): void {
+            $batch = $this->import($package, false, $ownerId);
+            foreach ($choices as $month => $choice) {
+                if ($choice !== 'import') {
+                    continue;
+                }
+
+                $current = DB::table('forecast_month_sources')->where('month_start', $month)->lockForUpdate()->first();
+                $source = $this->currentSource($month, $current);
+                if ($source !== $previousSources[$month] && $source !== "import:$batch") {
+                    throw new LogicException('Sumber bulan sudah berubah. Unggah ulang file untuk melihat sumber terbaru.');
+                }
+
+                DB::table('historical_monthly_revenues')->where('import_id', $batch)
+                    ->where('month_start', $month)->update(['is_complete' => true]);
+                DB::table('forecast_month_sources')->upsert([
+                    ['month_start' => $month, 'source' => 'import', 'import_id' => $batch],
+                ], ['month_start'], ['source', 'import_id']);
+            }
+        }, attempts: 3);
+    }
+
+    private function currentSource(string $month, ?object $selected): ?string
+    {
+        if ($selected !== null) {
+            return $selected->source === 'import' ? 'import:'.$selected->import_id : 'application';
+        }
+
+        $totals = $this->applicationMonth(CarbonImmutable::parse($month, OwnerReport::TIMEZONE));
+
+        return $totals['transaction_count'] === 0 ? null : 'application';
     }
 
     public function selectSource(string $month, string $source, ?int $importId): void
@@ -104,15 +151,14 @@ class MonthlyRevenueHistory
                 $label = $month->format('Y-m');
                 $source = $sources->get($date);
 
-                if ($month >= $currentMonth || $source === null || ($source->source === 'import' && ! $source->is_complete)) {
+                if ($month >= $currentMonth || ($source?->source === 'import' && ! $source->is_complete)) {
                     $missing[] = $label;
 
                     continue;
                 }
 
-                $actual[] = $source->source === 'application'
-                    ? $this->applicationMonth($month)
-                    : [
+                if ($source?->source === 'import') {
+                    $actual[] = [
                         'month' => $label,
                         'amount' => (string) $source->revenue,
                         'transaction_count' => (int) $source->transaction_count,
@@ -123,6 +169,18 @@ class MonthlyRevenueHistory
                         'dataset_version' => $source->dataset_version,
                         'manifest_sha256' => $source->manifest_sha256,
                     ];
+
+                    continue;
+                }
+
+                $application = $this->applicationMonth($month);
+                if ($source === null && $application['transaction_count'] === 0) {
+                    $missing[] = $label;
+
+                    continue;
+                }
+
+                $actual[] = $application;
             }
 
             $kinds = array_unique(array_column($actual, 'data_kind'));
@@ -157,7 +215,8 @@ class MonthlyRevenueHistory
             ->where('tx.recorded_at', '>=', $month->utc()->toDateTimeString())
             ->where('tx.recorded_at', '<', $month->addMonth()->utc()->toDateTimeString())
             ->select([])
-            ->selectRaw('COALESCE(SUM(items.amount), 0) AS revenue, COUNT(DISTINCT tx.id) AS transaction_count')
+            ->selectRaw('COALESCE(SUM(items.amount), 0) AS revenue, COUNT(DISTINCT tx.id) AS transaction_count,
+                COUNT(DISTINCT CASE WHEN tx.demo_import_id IS NOT NULL THEN tx.id END) AS demo_count')
             ->first();
 
         return [
@@ -166,7 +225,11 @@ class MonthlyRevenueHistory
             'transaction_count' => (int) $totals->transaction_count,
             'complete' => true,
             'source' => 'application',
-            'data_kind' => 'actual',
+            'data_kind' => match (true) {
+                (int) $totals->demo_count === 0 => 'actual',
+                (int) $totals->demo_count === (int) $totals->transaction_count => 'synthetic',
+                default => 'mixed',
+            },
             'import_id' => null,
             'dataset_version' => null,
             'manifest_sha256' => null,

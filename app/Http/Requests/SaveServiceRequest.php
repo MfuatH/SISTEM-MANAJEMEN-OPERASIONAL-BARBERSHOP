@@ -2,16 +2,11 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
-
-class SaveServiceRequest extends FormRequest
+class SaveServiceRequest extends SaveCatalogRequest
 {
     public function rules(): array
     {
-        return [
-            'name' => ['required', 'string', 'max:120'],
-            'current_price' => ['bail', 'required', 'numeric', 'integer', 'min:1', 'max:999999999999999'],
-        ];
+        return $this->catalogRules('current_price', 'required');
     }
 
     public function attributes(): array

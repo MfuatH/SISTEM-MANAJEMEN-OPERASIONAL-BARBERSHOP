@@ -14,6 +14,8 @@ use RuntimeException;
 
 class MonthlyForecast
 {
+    private const SNAPSHOT_VERSION = 2;
+
     private const LOCK = 'forecasting:refresh';
 
     private const RUNNING = 'forecasting:refreshing';
@@ -22,20 +24,26 @@ class MonthlyForecast
 
     public function __construct(private MonthlyRevenueHistory $history, private PythonLinearRegression $model) {}
 
-    public function refresh(): string
+    public function refresh(bool $monthly = false, bool $force = false): string
     {
         if (! config('forecasting.enabled')) {
             return 'disabled';
         }
 
-        return Cache::lock(self::LOCK, self::LOCK_SECONDS)->get(function (): string {
+        return Cache::lock(self::LOCK, self::LOCK_SECONDS)->get(function () use ($monthly, $force): string {
+            $last = $this->snapshot();
+            $ready = ($last['response']['status'] ?? null) === 'ready';
+            $target = CarbonImmutable::now(OwnerReport::TIMEZONE)->format('Y-m');
+            if (! $force && $monthly && $ready && ($last['version'] ?? null) === self::SNAPSHOT_VERSION &&
+                $last['response']['predictions'][0]['month'] === $target) {
+                return 'up_to_date';
+            }
+
             $context = $this->context();
             if ($context['window']['status'] !== 'available') {
                 return 'insufficient_data';
             }
-
-            $last = $this->snapshot();
-            if ($last !== null && $last['fingerprint'] === $context['hash'] && $last['response']['status'] === 'ready') {
+            if (! $force && $ready && $last['fingerprint'] === $context['hash']) {
                 return 'up_to_date';
             }
 
@@ -80,10 +88,15 @@ class MonthlyForecast
         $context = $this->context();
         $snapshot = $this->snapshot();
         if ($context['window']['status'] === 'available' && $snapshot !== null && $snapshot['fingerprint'] === $context['hash']) {
-            return $snapshot['response'];
+            return array_replace($snapshot['response'], ['warnings' => [], 'missing_months' => []]);
         }
         if ($snapshot !== null && $snapshot['response']['status'] === 'ready') {
-            return array_replace($snapshot['response'], ['status' => 'stale', 'reason_code' => 'refresh_required']);
+            return array_replace($snapshot['response'], [
+                'status' => 'stale',
+                'reason_code' => 'refresh_required',
+                'warnings' => [],
+                'missing_months' => $context['window']['missing_months'],
+            ]);
         }
         if ($context['window']['status'] !== 'available') {
             return $this->response('insufficient_data', 'incomplete_history', $context['window']);
@@ -109,7 +122,7 @@ class MonthlyForecast
         });
 
         return [
-            'hash' => hash('sha256', json_encode([PythonLinearRegression::VERSION, $window, $holdout], JSON_THROW_ON_ERROR)),
+            'hash' => hash('sha256', json_encode([self::SNAPSHOT_VERSION, PythonLinearRegression::VERSION, $window, $holdout], JSON_THROW_ON_ERROR)),
             'window' => $window,
             'holdout' => $holdout,
             'evaluation_target' => $evaluationTarget,
@@ -164,13 +177,15 @@ class MonthlyForecast
 
     private function response(string $status, ?string $reason, ?array $window = null): array
     {
-        $actual = $window === null ? [] : $this->points($window);
-        $kind = $window['data_kind'] ?? null;
-        $warnings = match ($kind) {
-            'synthetic' => ['Data sintetis untuk demonstrasi dan pengujian.'],
-            'mixed' => ['Deret menggunakan gabungan data aktual dan sintetis.'],
-            default => [],
-        };
+        $actual = array_map(
+            fn (array $point): array => [
+                'month' => $point['month'],
+                'amount' => $point['amount'],
+                'complete' => true,
+                'source' => $point['source'] ?? null,
+            ],
+            $window['actual'] ?? [],
+        );
 
         return [
             'schema_version' => 1,
@@ -179,7 +194,7 @@ class MonthlyForecast
             'target' => 'gross_revenue',
             'currency' => 'IDR',
             'timezone' => OwnerReport::TIMEZONE,
-            'data_kind' => $kind,
+            'data_kind' => $window['data_kind'] ?? null,
             'training_window_months' => 3,
             'horizon_months' => 1,
             'data_through' => $actual === [] ? null : end($actual)['month'],
@@ -187,7 +202,8 @@ class MonthlyForecast
             'actual' => $actual,
             'predictions' => [],
             'evaluation' => null,
-            'warnings' => $warnings,
+            'warnings' => [],
+            'missing_months' => $window['missing_months'] ?? [],
         ];
     }
 
@@ -207,6 +223,7 @@ class MonthlyForecast
         $path = config('forecasting.snapshot_path');
         File::ensureDirectoryExists(dirname($path), 0700);
         File::replace($path, json_encode([
+            'version' => self::SNAPSHOT_VERSION,
             'fingerprint' => $context['hash'],
             'model_version' => PythonLinearRegression::VERSION,
             'input' => $context['window'],
