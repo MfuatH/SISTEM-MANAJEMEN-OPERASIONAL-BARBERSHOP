@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Process\Exceptions\ProcessTimedOutException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
@@ -91,6 +92,35 @@ class OwnerForecastingTest extends TestCase
             ->assertSeeInOrder(['data-month="2026-08"', 'data-month="2026-09"', 'data-month="2026-10"', 'data-month="2026-11"'], false);
         $url = preg_quote(route('owner.forecasting.index'), '/');
         $this->assertMatchesRegularExpression('/href="'.$url.'"\s+aria-current="page"/', $page->getContent());
+    }
+
+    public function test_scheduled_refresh_requires_a_token_and_reuses_the_database_snapshot(): void
+    {
+        $route = route('forecasting.scheduled-refresh');
+        config(['forecasting.schedule_token' => null]);
+        $this->postJson($route)->assertNotFound();
+
+        $token = Str::random(64);
+        config(['forecasting.schedule_token' => $token, 'forecasting.snapshot_store' => 'database']);
+        DB::table('forecast_snapshots')->delete();
+        $this->postJson($route)->assertUnauthorized();
+        $this->withToken(Str::random(64))->postJson($route)->assertUnauthorized();
+
+        $this->history();
+        $this->successfulProcess();
+        $this->withToken($token)->postJson($route)
+            ->assertOk()->assertExactJson(['status' => 'ready'])
+            ->assertHeader('Cache-Control', 'no-store, private');
+        $this->withToken($token)->postJson($route)->assertOk()->assertExactJson(['status' => 'up_to_date']);
+
+        Process::assertRanTimes(fn (): bool => true, 1);
+        $this->assertDatabaseCount('forecast_snapshots', 1);
+        $this->assertFalse(File::exists($this->snapshotPath));
+
+        $this->actingAs(User::factory()->create());
+        $this->getJson(route('owner.forecasting.data'))->assertOk()
+            ->assertJsonPath('status', 'ready')
+            ->assertJsonPath('predictions.0.amount', '8573667');
     }
 
     public function test_status_distinguishes_missing_history_processing_and_stale_results(): void

@@ -75,7 +75,7 @@ Aplikasi web untuk memusatkan pencatatan layanan, penjualan produk, pengeluaran,
    php artisan serve --host=127.0.0.1 --port=8000 --no-reload
    ```
 
-Lihat cara menyiapkan Python, Vite, scheduler, dan database uji di [Detail Teknis dan Penggunaan](docs/Detail-Teknis-dan-Penggunaan.md).
+Lihat cara menyiapkan Python, Vite, scheduler, dan database uji di [Detail Teknis dan Penggunaan](docs/Detail-Teknis-dan-Penggunaan.md). Untuk demo online, ikuti [Panduan Deploy Railway](docs/pengerjaan-sistem/Deploy-Railway.md).
 
 ---
 

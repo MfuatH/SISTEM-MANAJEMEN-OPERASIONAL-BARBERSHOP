@@ -1,0 +1,67 @@
+name: Uji image Railway
+
+on:
+  push:
+    branches: ['chore/deploy-railway-free']
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'deploy/railway/**'
+      - '.github/workflows/railway-build.yml'
+      - 'app/**'
+      - 'bootstrap/**'
+      - 'config/**'
+      - 'database/**'
+      - 'forecasting/**'
+      - 'routes/**'
+      - 'composer.*'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build image produksi
+        run: docker build --tag barbershop-railway:ci .
+      - name: Uji MySQL, Laravel, dan Python
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker logs barbershop-web 2>&1 || true; docker logs barbershop-db 2>&1 || true' ERR
+          docker network create barbershop-ci
+          docker run -d --name barbershop-db --network barbershop-ci --memory 512m \
+            -e MYSQL_ROOT_PASSWORD=railway-ci-root -e MYSQL_DATABASE=barbershop_test \
+            -e MYSQL_USER=barbershop -e MYSQL_PASSWORD=railway-ci-app mysql:8.4 \
+            --innodb-buffer-pool-size=64M --performance-schema=OFF
+          until docker exec barbershop-db mysql -h 127.0.0.1 -ubarbershop -prailway-ci-app barbershop_test -e 'SELECT 1' >/dev/null 2>&1; do
+            sleep 2
+          done
+
+          token="$(openssl rand -hex 32)"
+          key="base64:$(openssl rand -base64 32)"
+          docker run -d --name barbershop-web --network barbershop-ci --memory 512m \
+            -p 127.0.0.1:18080:8080 \
+            -e APP_ENV=production -e APP_DEBUG=false -e APP_KEY="$key" \
+            -e APP_URL=https://example.up.railway.app -e SESSION_SECURE_COOKIE=true \
+            -e DB_HOST=barbershop-db -e DB_PORT=3306 -e DB_DATABASE=barbershop_test \
+            -e DB_USERNAME=barbershop -e DB_PASSWORD=railway-ci-app \
+            -e SESSION_DRIVER=database -e CACHE_STORE=database -e FORECAST_SCHEDULE_TOKEN="$token" \
+            barbershop-railway:ci
+          docker exec barbershop-web php artisan migrate --force
+          curl --fail --retry 5 --retry-connrefused http://127.0.0.1:18080/up
+          curl --fail -sS -H 'X-Forwarded-Proto: https' http://127.0.0.1:18080/owner/login > /tmp/owner-login.html
+          grep -qF 'action="https://' /tmp/owner-login.html
+          test "$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+            http://127.0.0.1:18080/api/forecasting/scheduled-refresh)" = 401
+          curl --fail -sS -X POST -H "Authorization: Bearer $token" \
+            http://127.0.0.1:18080/api/forecasting/scheduled-refresh \
+            | grep -F '"status":"insufficient_data"'
+
+          printf '%s\n' '{"target_month":"2026-12","actual":[{"month":"2026-09","amount":"8573000"},{"month":"2026-10","amount":"8792000"},{"month":"2026-11","amount":"7954000"}]}' \
+            | docker exec -i barbershop-web /opt/forecasting/bin/python forecasting/linear_regression.py \
+            | grep -F '"amount": "7820667"'

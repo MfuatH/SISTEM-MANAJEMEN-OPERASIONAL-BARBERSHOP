@@ -5,11 +5,8 @@ namespace App\Services\Forecasting;
 use App\Services\OwnerReport;
 use Brick\Math\BigInteger;
 use Carbon\CarbonImmutable;
-use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File;
-use JsonException;
 use RuntimeException;
 
 class MonthlyForecast
@@ -22,7 +19,11 @@ class MonthlyForecast
 
     private const LOCK_SECONDS = 180;
 
-    public function __construct(private MonthlyRevenueHistory $history, private PythonLinearRegression $model) {}
+    public function __construct(
+        private MonthlyRevenueHistory $history,
+        private PythonLinearRegression $model,
+        private ForecastSnapshot $snapshots,
+    ) {}
 
     public function refresh(bool $monthly = false, bool $force = false): string
     {
@@ -31,7 +32,7 @@ class MonthlyForecast
         }
 
         return Cache::lock(self::LOCK, self::LOCK_SECONDS)->get(function () use ($monthly, $force): string {
-            $last = $this->snapshot();
+            $last = $this->snapshots->read();
             $ready = ($last['response']['status'] ?? null) === 'ready';
             $target = CarbonImmutable::now(OwnerReport::TIMEZONE)->format('Y-m');
             if (! $force && $monthly && $ready && ($last['version'] ?? null) === self::SNAPSHOT_VERSION &&
@@ -86,7 +87,7 @@ class MonthlyForecast
         }
 
         $context = $this->context();
-        $snapshot = $this->snapshot();
+        $snapshot = $this->snapshots->read();
         if ($context['window']['status'] === 'available' && $snapshot !== null && $snapshot['fingerprint'] === $context['hash']) {
             return array_replace($snapshot['response'], ['warnings' => [], 'missing_months' => []]);
         }
@@ -207,22 +208,9 @@ class MonthlyForecast
         ];
     }
 
-    private function snapshot(): ?array
-    {
-        try {
-            $value = json_decode(File::get(config('forecasting.snapshot_path')), true, 32, JSON_THROW_ON_ERROR);
-        } catch (FileNotFoundException|JsonException) {
-            return null;
-        }
-
-        return is_string($value['fingerprint'] ?? null) && isset($value['response']['status']) ? $value : null;
-    }
-
     private function publish(array $context, array $response, ?array $output = null): void
     {
-        $path = config('forecasting.snapshot_path');
-        File::ensureDirectoryExists(dirname($path), 0700);
-        File::replace($path, json_encode([
+        $this->snapshots->write([
             'version' => self::SNAPSHOT_VERSION,
             'fingerprint' => $context['hash'],
             'model_version' => PythonLinearRegression::VERSION,
@@ -230,6 +218,6 @@ class MonthlyForecast
             'evaluation_input' => $context['holdout'],
             'model_output' => $output,
             'response' => $response,
-        ], JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT), 0600);
+        ]);
     }
 }
