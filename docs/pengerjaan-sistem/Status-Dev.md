@@ -1,8 +1,8 @@
 # Status Integrasi Sistem Manajemen Operasional Barbershop
 
-**Cakupan** Backend, frontend, dan penyesuaian form diskon Slice 08 pada `main`.
+**Cakupan** Integrasi backend, frontend, diskon katalog Slice 08, dan unggah histori Forecasting Slice 11–12.
 
-**Status** Aplikasi gabungan tersedia di `main` untuk pengembangan dan uji manual. Hasil pengujian gabungan tercatat di bawah.
+**Status** Versi dasar tersedia di `main`. Unggah histori Forecasting CSV/XLSX tersedia di `feat/implementasi-backend-frontend-update-diskon` untuk uji aplikasi gabungan. [Catatan revisi](Catatan-Pengerjaan-Slice-12.md#revisi-unggah-histori-csv-dan-xlsx)
 
 ---
 
@@ -15,12 +15,12 @@
 | [Snapshot UI Forecasting `3ed4046`](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/commit/3ed40469eb179d241ff70c337a0b729a531a84a2) | Acuan Blade, tema, sidebar, dan tampilan Forecasting terkini. |
 | [Implementasi diskon `f0e40eb`](https://github.com/MfuatH/SISTEM-MANAJEMEN-OPERASIONAL-BARBERSHOP/commit/f0e40eb2c556b7ed27d8bd2a257b54cf543cd903) | Integrasi backend, frontend, dan diskon sebelum digabungkan ke `main`. |
 
-| Bagian | Status di `main` |
+| Bagian | Status di branch gabungan |
 | --- | --- |
 | Owner · Katalog layanan dan produk | Tambah, ubah, dan hapus diskon persen dari pop-up Pemasukan. Kolom harga menampilkan harga akhir dan rincian potongan. |
 | Kapster · Layanan dan Produk | Harga efektif berasal dari server. Pratinjau menampilkan nominal setelah diskon serta total sesuai jumlah. |
 | Pemasukan, Rekap, Home, XLSX | Membaca nominal akhir yang tersimpan. Perubahan diskon katalog berlaku pada pencatatan berikutnya. |
-| Forecasting | Tampilan mengikuti frontend terbaru. Sumber transaksi membaca penerimaan setelah diskon. Jendela dan kontrak JSON tetap v1. |
+| Forecasting | Owner dapat mengunggah histori CSV/XLSX atau memakai transaksi aplikasi. Sumber transaksi membaca penerimaan setelah diskon, dan model memproyeksikan satu bulan dari tiga bulan lengkap WIB. |
 
 ---
 
@@ -35,11 +35,11 @@
 
 ## Cara uji lokal
 
-1. Ambil versi terbaru `main`. Gunakan database lokal untuk pengembangan dan ikuti [setup aplikasi](../../README.md#menjalankan-aplikasi-untuk-pengembangan).
+1. Ambil versi terbaru branch gabungan diskon. Gunakan database lokal untuk pengembangan dan ikuti [setup aplikasi](../Detail-Teknis-dan-Penggunaan.md#menjalankan-aplikasi-untuk-pengembangan).
 
    ```powershell
-   git switch main
-   git pull --ff-only origin main
+   git switch feat/implementasi-backend-frontend-update-diskon
+   git pull --ff-only origin feat/implementasi-backend-frontend-update-diskon
    php artisan db:show
    php artisan migrate
    php artisan migrate:status
@@ -49,6 +49,14 @@
 2. Masuk sebagai Owner dan buka salah satu katalog dari **Pemasukan**. Ubah layanan Rp18.000, isi **Diskon (%)** dengan 10, lalu klik **Simpan**. Atur juga diskon untuk produk yang mempunyai harga jual. Daftar katalog menampilkan harga akhir serta harga awal.
 3. Pada sesi Kapster, coba kedua tombol **Layanan** dan **Produk**. Layanan Rp18.000 dengan diskon 10% tampil Rp16.200. Ubah jumlah produk dan cocokkan total sebelum menyimpan.
 4. Kembali sebagai Owner dan klik **Hapus diskon**, lalu **Simpan**. Pada pencatatan berikutnya harga kembali ke harga awal. Cocokkan transaksi lama pada Pemasukan, grafik, Rekap, dan ekspor. Gunakan [contoh pembanding](Catatan-Pengerjaan-Slice-08.md#contoh-hitung) untuk hitungan lengkap.
-5. Untuk melihat grafik Forecasting, gunakan [panduan Forecasting](../../README.md#menjalankan-forecasting-owner). Histori transaksi dari database akan mengikuti nominal saat pencatatan.
+5. Untuk melihat grafik Forecasting, gunakan [panduan Forecasting](../Detail-Teknis-dan-Penggunaan.md#menjalankan-forecasting-owner). Histori transaksi dari database akan mengikuti nominal saat pencatatan.
 
 Setelah review manual, tambahkan temuannya pada [Catatan Pengerjaan Slice 08](Catatan-Pengerjaan-Slice-08.md).
+
+---
+
+## Review revisi Forecasting
+
+Setelah migrasi `000013`, buka **Forecasting → Unggah histori** untuk memeriksa pratinjau file, pemilihan sumber per bulan, dan proyeksi. `feat/slice-11-data-historis` menjadi acuan histori dan `feat/slice-12-forecasting` menjadi acuan Slice 12. Regresi aplikasi gabungan dengan unggah histori pada MySQL 8.4.3 lulus **85 tes dan 1.222 asersi**.
+
+[Catatan Slice 11](Catatan-Pengerjaan-Slice-11.md#revisi-unggah-histori-csv-dan-xlsx) · [Catatan Slice 12](Catatan-Pengerjaan-Slice-12.md#revisi-unggah-histori-csv-dan-xlsx)

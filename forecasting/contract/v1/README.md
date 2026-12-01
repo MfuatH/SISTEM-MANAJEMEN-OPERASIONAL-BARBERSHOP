@@ -9,7 +9,7 @@ Frontend dapat memuat [fixture](fixtures/) untuk enam status halaman. [Skema res
 - `ready` memuat tiga bulan aktual lengkap berurutan dan satu bulan prediksi tepat sesudahnya. `stale` memuat hasil terakhir dengan periode dan waktu pembangkitan aslinya.
 - `disabled`, `processing`, `insufficient_data`, dan `unavailable` membawa array prediksi kosong. `reason_code` dapat dipetakan ke pesan, dengan teks umum bila kode belum dikenal.
 - Bulan memakai format `YYYY-MM` pada kalender WIB. Target nilai adalah pemasukan kotor layanan dan produk terjual. Nominal dikirim sebagai string desimal rupiah utuh. Untuk grafik, gunakan konversi numerik hanya pada tahap penggambaran.
-- `data_kind` menunjukkan sumber hasil. Nilainya `synthetic`, `actual`, `mixed`, atau `null` jika belum ada sumber. Tampilkan label untuk data sintetis dan campuran. `evaluation` dapat kosong, dan hasil sintetis tidak menetapkan akurasi lapangan.
+- `data_kind` menyimpan klasifikasi internal. Histori dengan sumber unggahan memakai `uploaded`. Field `actual[].source` membantu UI menampilkan Impor file atau Transaksi aplikasi. `missing_months` memuat bulan yang diperlukan, dan `warnings` tetap tersedia sebagai array kosong.
 
 ---
 
